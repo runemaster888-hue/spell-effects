@@ -1,0 +1,288 @@
+/**
+ * SkSL shaders for the animated spell areas.
+ *
+ * Every effect is an ATTACHMENT effect, so `coord` runs from (0,0) to `size`
+ * across the bounds of the shape it's attached to. Each preset is the shared
+ * PRELUDE + one BODY dropped into the shared main().
+ *
+ * Shape codes (uniform `shape`):
+ *   0 = circle   (bounds are the circle's box)
+ *   1 = square   (bounds are the square)
+ *   2 = cone     (apex at the middle of the left edge, opening toward +x)
+ *   3 = line     (starts on the left edge, runs toward +x)
+ */
+
+const PRELUDE = /* glsl */ `
+uniform vec2 size;
+uniform float time;
+uniform float shape;
+uniform vec3 colA;
+uniform vec3 colB;
+uniform vec3 colC;
+uniform float speed;
+uniform float intensity;
+uniform float dpi;
+uniform float seed;
+
+// Hash without sine (Dave Hoskins) - stable for large inputs
+float hash12(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.x + p3.y) * p3.z);
+}
+
+vec2 hash22(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.xx + p3.yz) * p3.zy);
+}
+
+float vnoise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  float a = hash12(i);
+  float b = hash12(i + vec2(1.0, 0.0));
+  float c = hash12(i + vec2(0.0, 1.0));
+  float d = hash12(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+const mat2 ROT = mat2(0.8, 0.6, -0.6, 0.8);
+
+float fbm(vec2 p) {
+  float v = 0.0;
+  float amp = 0.5;
+  for (int i = 0; i < 5; i++) {
+    v += amp * vnoise(p);
+    p = ROT * p * 2.03 + 17.1;
+    amp *= 0.5;
+  }
+  return v / 0.96875;
+}
+
+// Ridged noise: bright thin creases where the noise crosses 0.5
+float ridge(vec2 p) {
+  float v = 0.0;
+  float amp = 0.5;
+  for (int i = 0; i < 4; i++) {
+    float n = 1.0 - abs(vnoise(p) * 2.0 - 1.0);
+    v += amp * n * n;
+    p = ROT * p * 2.1 + 5.3;
+    amp *= 0.5;
+  }
+  return v / 0.9375;
+}
+
+// Returns (distance to nearest cell point, distance to second nearest)
+vec2 voronoi(vec2 p) {
+  vec2 g = floor(p);
+  vec2 f = fract(p);
+  float d1 = 8.0;
+  float d2 = 8.0;
+  for (int y = -1; y <= 1; y++) {
+    for (int x = -1; x <= 1; x++) {
+      vec2 o = vec2(float(x), float(y));
+      vec2 r = o + hash22(g + o) - f;
+      float d = dot(r, r);
+      if (d < d1) {
+        d2 = d1;
+        d1 = d;
+      } else if (d < d2) {
+        d2 = d;
+      }
+    }
+  }
+  return sqrt(vec2(d1, d2));
+}
+
+// Twinkling points: one possible point per noise cell
+float sparkles(vec2 p, float t, float density) {
+  vec2 g = floor(p);
+  vec2 f = fract(p);
+  vec2 h = hash22(g + seed);
+  float on = step(1.0 - density, h.x);
+  vec2 pos = 0.2 + 0.6 * hash22(g + 31.7);
+  float tw = 0.5 + 0.5 * sin(t * (2.0 + h.y * 5.0) + h.x * 40.0);
+  float d = length(f - pos);
+  return on * tw * tw * smoothstep(0.12, 0.0, d);
+}
+
+// Distance (in world pixels) from q to the shape's edge; negative = outside
+float edgeDist(vec2 q) {
+  if (shape < 0.5) {
+    float r = min(size.x, size.y) * 0.5;
+    return r - length(q - size * 0.5);
+  }
+  if (shape > 1.5 && shape < 2.5) {
+    float k = (size.y * 0.5) / max(size.x, 1.0);
+    float y = abs(q.y - size.y * 0.5);
+    float side = (k * q.x - y) / sqrt(1.0 + k * k);
+    return min(side, size.x - q.x);
+  }
+  return min(min(q.x, size.x - q.x), min(q.y, size.y - q.y));
+}
+
+// Where the spell originates: centre for circle/square, caster for cone/line
+vec2 originPt() {
+  if (shape > 1.5) {
+    return vec2(0.0, size.y * 0.5);
+  }
+  return size * 0.5;
+}
+
+// Cone and line effects stream away from the caster
+vec2 flowDir() {
+  return shape > 1.5 ? vec2(1.0, 0.0) : vec2(0.0, 0.0);
+}
+
+// Rough size of the area in pixels (radius or length)
+float extentPx() {
+  if (shape > 1.5) {
+    return size.x;
+  }
+  return min(size.x, size.y) * 0.5;
+}
+`;
+
+const MAIN_START = /* glsl */ `
+half4 main(float2 coord) {
+  float d = edgeDist(coord);
+  if (d <= 0.0) {
+    return half4(0.0);
+  }
+  float cell = max(dpi, 1.0);
+  vec2 p = coord / cell + seed * 13.17;
+  vec2 rel = (coord - originPt()) / cell;
+  float ext = max(extentPx() / cell, 0.5);
+  float t = time * speed;
+  float inside = smoothstep(0.0, cell * 0.12, d);
+  float rim = 1.0 - smoothstep(0.0, cell * 0.45, d);
+  vec2 w = flowDir();
+  vec3 col = vec3(0.0);
+  float a = 0.0;
+`;
+
+const MAIN_END = /* glsl */ `
+  a = clamp(a, 0.0, 1.0) * inside * intensity;
+  col = clamp(col, 0.0, 1.0);
+  return half4(col * a, a);
+}
+`;
+
+const FIRE = /* glsl */ `
+  float n1 = fbm(p * 1.3 - w * t * 1.1 + vec2(t * 0.11, -t * 0.07));
+  float n2 = fbm(p * 2.7 + n1 * 1.8 - w * t * 1.9 + vec2(-t * 0.23, t * 0.19));
+  float heat = n2 * 0.85 + n1 * 0.35 - 0.15;
+  float core = clamp(d / (cell * 1.5), 0.0, 1.0);
+  heat += core * 0.25 + rim * 0.15;
+  heat = clamp(heat, 0.0, 1.0);
+  col = mix(colA, colB, smoothstep(0.25, 0.6, heat));
+  col = mix(col, colC, smoothstep(0.62, 0.92, heat));
+  a = smoothstep(0.15, 0.55, heat) * 0.8 + 0.08;
+  float e = sparkles(p * 3.0 - w * t * 2.5 - vec2(0.0, t * 0.6), t, 0.12);
+  col += colC * e;
+  a = max(a, e);
+`;
+
+const FROST = /* glsl */ `
+  vec2 v = voronoi(p * 0.85 + vec2(t * 0.03, -t * 0.02));
+  float edge = (1.0 - smoothstep(0.0, 0.06, v.y - v.x)) * (0.45 + 0.55 * fbm(p * 0.7 - t * 0.05));
+  float mist = fbm(p * 1.1 + vec2(t * 0.12, t * 0.05));
+  float shimmer = pow(0.5 + 0.5 * sin(dot(p, vec2(0.9, 0.5)) * 1.6 - t * 1.8), 6.0);
+  col = mix(colA, colB, mist);
+  col = mix(col, colC, clamp(edge * 0.75 + shimmer * 0.35, 0.0, 1.0));
+  a = 0.35 + mist * 0.25 + edge * 0.35 + rim * 0.3;
+  float s = sparkles(p * 4.0, t * 1.5, 0.18);
+  col += colC * s;
+  a = max(a, s);
+`;
+
+const ARCANE = /* glsl */ `
+  float r = length(rel);
+  float ang = r * 0.55 - t * 0.6;
+  float cs = cos(ang);
+  float sn = sin(ang);
+  vec2 sw = vec2(cs * rel.x - sn * rel.y, sn * rel.x + cs * rel.y);
+  float swirl = fbm(sw * 1.4 + seed * 7.0);
+  float band = abs(fract(r * 0.7 - t * 0.4) - 0.5);
+  float ring = 1.0 - smoothstep(0.0, 0.06, band);
+  float th = atan(rel.y, rel.x);
+  float runes = ring * (0.4 + 0.6 * step(0.2, sin(th * 14.0 - t * 1.3 + r)));
+  col = mix(colA, colB, swirl);
+  col = mix(col, colC, clamp(runes * 0.8 + rim * 0.4, 0.0, 1.0));
+  a = 0.3 + swirl * 0.35 + runes * 0.5 + rim * 0.35;
+  float s = sparkles(sw * 3.5, t, 0.15);
+  col += colC * s;
+  a = max(a, s);
+`;
+
+const POISON = /* glsl */ `
+  vec2 q2 = p * 0.9 - w * t * 0.4;
+  float n1 = fbm(q2 + vec2(t * 0.08, t * 0.05));
+  float n2 = fbm(q2 * 1.9 + n1 * 2.2 - vec2(t * 0.12, -t * 0.09));
+  float cloud = smoothstep(0.25, 0.85, n2 * 0.75 + n1 * 0.45);
+  col = mix(colA, colB, cloud);
+  col = mix(col, colC, smoothstep(0.7, 1.0, n2) * 0.6);
+  a = 0.25 + cloud * 0.55 + rim * 0.2;
+  float b = sparkles(p * 2.2 - vec2(t * 0.2, t * 0.3) - w * t * 0.5, t * 0.8, 0.1);
+  col += colC * b * 0.6;
+  a = max(a, b * 0.7);
+`;
+
+const LIGHTNING = /* glsl */ `
+  float tick = floor(t * 9.0);
+  vec2 o1 = hash22(vec2(tick, seed)) * 50.0;
+  float bolt = pow(ridge(p * 0.6 + o1 - w * t * 0.5), 3.5);
+  float bolt2 = pow(ridge(p * 1.3 + o1.yx * 1.3), 5.0);
+  float flash = 0.6 + 0.4 * hash12(vec2(tick, 3.0 + seed));
+  float haze = fbm(p * 1.2 + vec2(t * 0.2, 0.0));
+  float arcs = smoothstep(0.25, 0.75, bolt * 1.3 + bolt2 * 0.7);
+  col = mix(colA, colB, haze * 0.8);
+  col = mix(col, colC, arcs);
+  a = 0.2 + haze * 0.2 + arcs * flash + rim * 0.25;
+`;
+
+const RADIANT = /* glsl */ `
+  float r = length(rel);
+  vec2 dir = rel / max(r, 0.001);
+  float th = atan(rel.y, rel.x);
+  float wob = fbm(dir * 1.5 + vec2(t * 0.15));
+  float rays = pow(0.5 + 0.5 * sin(th * 7.0 + wob * 5.0 - t * 0.3), 4.0) * 0.6
+             + pow(0.5 + 0.5 * sin(th * 13.0 - wob * 4.0 + t * 0.45), 6.0) * 0.5;
+  rays *= 0.6 + 0.4 * fbm(rel * 0.8 - dir * t * 0.8);
+  float pulse = 0.85 + 0.15 * sin(t * 2.2);
+  float glow = exp(-r / (ext * 0.6));
+  col = mix(colA, colB, 0.4 + 0.6 * glow);
+  col = mix(col, colC, clamp(rays * 0.6 * pulse + glow * 0.4, 0.0, 1.0));
+  a = (0.25 + rays * 0.35 + glow * 0.35) * pulse + rim * 0.3;
+  float m = sparkles(p * 3.0 - vec2(0.0, t * 0.5) - w * t * 0.6, t, 0.16);
+  col += colC * m;
+  a = max(a, m);
+`;
+
+const NECROTIC = /* glsl */ `
+  float n1 = fbm(p * 1.2 + vec2(t * 0.07, -t * 0.05) - w * t * 0.3);
+  float n2 = fbm(p * 2.2 + n1 * 2.5 + vec2(-t * 0.15, t * 0.1));
+  float wisps = pow(ridge(p * 1.4 + n1 * 1.5 + vec2(t * 0.1, t * 0.13)), 5.0);
+  float smoke = smoothstep(0.2, 0.8, n2);
+  col = mix(colA, colB, smoke * 0.8);
+  col = mix(col, colC, clamp(wisps * 0.7, 0.0, 1.0));
+  a = 0.45 + smoke * 0.35 + wisps * 0.3 + rim * 0.15;
+`;
+
+function build(body: string) {
+  return PRELUDE + MAIN_START + body + MAIN_END;
+}
+
+export const SHADERS = {
+  fire: build(FIRE),
+  frost: build(FROST),
+  arcane: build(ARCANE),
+  poison: build(POISON),
+  lightning: build(LIGHTNING),
+  radiant: build(RADIANT),
+  necrotic: build(NECROTIC),
+} as const;
+
+export type PresetId = keyof typeof SHADERS;
