@@ -135,8 +135,10 @@ float frostArm(vec2 r, float len) {
   return max(spine, frond * 0.75);
 }
 
-// A layer of scattered six-armed frost crystals (3x3 neighbours so they overlap)
-float frostCrystals(vec2 p, float s) {
+// A layer of scattered six-armed frost crystals (3x3 neighbours so they overlap).
+// grow (0-1) is how far the frost has spread at this pixel; each crystal also
+// breathes in and out on its own timing.
+float frostCrystals(vec2 p, float s, float grow, float t) {
   vec2 g = floor(p);
   vec2 f = fract(p);
   float acc = 0.0;
@@ -155,7 +157,8 @@ float frostCrystals(vec2 p, float s) {
         float k = floor((th + 0.5236) / 1.0472);
         float thm = th - k * 1.0472;
         vec2 rr = vec2(cos(thm), sin(thm)) * length(r);
-        float len = 0.4 + 0.5 * hash12(id + k * 3.1 + s);
+        float breathe = 0.75 + 0.25 * sin(t * 0.8 + h.y * 40.0);
+        float len = (0.4 + 0.5 * hash12(id + k * 3.1 + s)) * grow * breathe;
         acc = max(acc, frostArm(rr, len));
       }
     }
@@ -266,20 +269,25 @@ const FIRE = /* glsl */ `
 
 const FROST = /* glsl */ `
   // Rime frost: feathery six-armed ice crystals (big and small) over a pale
-  // frosted haze, thicker toward the edges, with drifting cold mist and glints
-  float big = frostCrystals(p * 0.6, seed);
-  float small = frostCrystals(p * 1.4 + 3.3, seed + 5.0);
+  // frosted haze. A ragged frost front creeps in from the edges, fills the
+  // area, then slowly pulls back, while each crystal breathes in and out.
   float patches = fbm(p * 0.45 + seed);
+  float depth = d / cell + (patches - 0.5) * 1.6;
+  float cycle = 0.5 - 0.5 * cos(t * 0.35);
+  float front = ext * (0.2 + 0.95 * cycle);
+  float grow = smoothstep(front + 0.9, front - 0.9, depth);
+  float big = frostCrystals(p * 0.6, seed, grow, t);
+  float small = frostCrystals(p * 1.4 + 3.3, seed + 5.0, grow, t);
   float edge = clamp(1.0 - d / (cell * 1.6), 0.0, 1.0);
-  float cover = smoothstep(0.2, 0.8, patches * 0.9 + edge * 0.6);
+  float cover = smoothstep(0.2, 0.8, patches * 0.9 + edge * 0.6) * (0.25 + 0.75 * grow);
   float crystals = max(big, small * 0.7) * (0.45 + 0.55 * cover);
   float mist = fbm(p * 0.8 + vec2(t * 0.07, -t * 0.04) - w * t * 0.15);
   float shimmer = 0.85 + 0.15 * sin(t * 0.9 + patches * 6.0);
-  float haze = 0.18 + cover * 0.3 + mist * 0.15;
+  float haze = 0.15 + cover * 0.32 + mist * 0.15;
   col = mix(colA, colB, 0.6 + mist * 0.4);
   col = mix(col, colC, clamp(crystals + cover * 0.3, 0.0, 1.0));
   a = haze + crystals * 0.7 * shimmer + rim * 0.2;
-  float g1 = sparkles(p * 5.0, t * 1.3, 0.1) * (0.4 + cover);
+  float g1 = sparkles(p * 5.0, t * 1.3, 0.1) * (0.2 + cover);
   col += colC * g1;
   a = max(a, g1);
 `;
