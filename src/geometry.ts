@@ -202,10 +202,14 @@ export function spellUniforms(data: SpellData, dpi: number, seedKey: string, are
  * It sits exactly on the shape (same position, rotation and scale) so the
  * shader's `model` uniform maps screen pixels into the shape's own coordinates.
  */
-export function buildSpellEffect(parent: Item, data: SpellData, dpi: number): Effect {
-  return buildEffect()
+export function buildSpellEffect(parent: Item, data: SpellData, dpi: number, attach = true): Effect {
+  const builder = buildEffect();
+  // Attached effects follow their shape live while it's dragged or rotated in Owlbear.
+  // The drawing preview passes attach=false and moves the effect itself instead;
+  // doing both would apply every rotation twice.
+  if (attach) builder.attachedTo(parent.id);
+  return builder
     .effectType("VIEWPORT")
-    .attachedTo(parent.id)
     .position(parent.position)
     .rotation(parent.rotation)
     .scale(parent.scale)

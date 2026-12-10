@@ -188,7 +188,7 @@ async function startSession(kind: ShapeKind, ctx: ToolContext, event: ToolEvent)
   // The preview isn't attached to the token; only the finished aura is
   const geo = { ...geometryFor(s), attachTo: undefined };
   const parent = buildSpellShape(geo, data);
-  const effect = buildSpellEffect(parent, data, dpi);
+  const effect = buildSpellEffect(parent, data, dpi, false);
   const label = buildLabel()
     .plainText(labelText(s, geo))
     .position(event.pointerPosition)
@@ -255,9 +255,6 @@ function pump(s: Session) {
 async function removePreview(s: Session) {
   const local = await OBR.scene.local.getItems([s.parentId, s.effectId, s.labelId]);
   const ids = local.map((i) => i.id);
-  // The effect is attached to the preview shape; remove it explicitly as well
-  const attachments = await OBR.scene.local.getItemAttachments([s.parentId]).catch(() => []);
-  for (const a of attachments) if (!ids.includes(a.id)) ids.push(a.id);
   if (ids.length) await OBR.scene.local.deleteItems(ids);
 }
 
