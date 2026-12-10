@@ -114,30 +114,51 @@ float sparkles(vec2 p, float t, float density) {
   return on * tw * tw * smoothstep(0.12, 0.0, d);
 }
 
-// One feathery frost arm along +x: a tapering spine with side fronds at 60 degrees
-float frostArm(vec2 r, float len) {
+// Star-shaped glint: a bright core with a cross flare that flashes on and off
+float starGlint(vec2 p, float t, float density) {
+  vec2 g = floor(p);
+  vec2 f = fract(p);
+  vec2 h = hash22(g + seed + 4.0);
+  float on = step(1.0 - density, h.x);
+  vec2 dd = f - (0.25 + 0.5 * hash22(g + 19.3));
+  float tw = pow(0.5 + 0.5 * sin(t * (1.5 + h.y * 3.0) + h.x * 50.0), 2.5);
+  float core = smoothstep(0.1, 0.0, length(dd));
+  float flare = smoothstep(0.02, 0.0, abs(dd.x)) * smoothstep(0.38, 0.0, abs(dd.y))
+              + smoothstep(0.02, 0.0, abs(dd.y)) * smoothstep(0.38, 0.0, abs(dd.x));
+  return on * tw * (core + flare) * 1.4;
+}
+
+// One feathery frost arm along +x: a slightly bent, tapering spine with side
+// fronds at 60 degrees. freq = frond spacing, bend = curve/wobble, asym = how
+// much longer the fronds are on one side than the other.
+float frostArm(vec2 r, float len, float freq, float bend, float asym) {
   float u = r.x;
-  float v = abs(r.y);
   if (u < 0.0 || u > len) {
     return 0.0;
   }
+  float yb = r.y - sin(u * 6.0 + bend * 20.0) * 0.04 * u - bend * u * 0.18;
+  float v = abs(yb);
   float tip = 1.0 - u / len;
-  float spine = smoothstep(0.02 + 0.035 * tip, 0.0, v);
+  float spine = smoothstep(0.016 + 0.028 * tip, 0.0, v);
   // Fronds grow outward at 60 degrees; u0 is where each one leaves the spine
   float u0 = u - v * 0.577;
   float frond = 0.0;
-  if (u0 > 0.04 && u0 < len) {
-    float q = u0 * 11.0;
-    float dq = abs(fract(q + 0.5) - 0.5) / 11.0 * 0.866;
-    float reach = (len - u0) * 0.5;
-    frond = smoothstep(0.018, 0.0, dq) * smoothstep(reach, reach * 0.6, v);
+  if (u0 > 0.03 && u0 < len) {
+    float q = u0 * freq;
+    float dq = abs(fract(q + 0.5) - 0.5) / freq * 0.866;
+    float side = yb > 0.0 ? asym : 2.0 - asym;
+    // some fronds are missing or stunted
+    float fh = hash12(vec2(floor(q + 0.5), bend * 97.0 + (yb > 0.0 ? 1.0 : 2.0)));
+    float reach = (len - u0) * 0.5 * side * (0.35 + 0.65 * fh) * step(0.2, fh);
+    frond = smoothstep(0.014, 0.0, dq) * smoothstep(reach, reach * 0.5, v);
   }
   return max(spine, frond * 0.75);
 }
 
-// A layer of scattered six-armed frost crystals (3x3 neighbours so they overlap).
+// A layer of scattered, irregular frost crystals (3x3 neighbours so they overlap).
 // grow (0-1) is how far the frost has spread at this pixel; each crystal also
-// breathes in and out on its own timing.
+// breathes in and out on its own timing. Arms vary in length, angle and shape,
+// and some are stunted, so no two crystals match.
 float frostCrystals(vec2 p, float s, float grow, float t) {
   vec2 g = floor(p);
   vec2 f = fract(p);
@@ -155,11 +176,13 @@ float frostCrystals(vec2 p, float s, float grow, float t) {
         r = vec2(r.x * ca + r.y * sa, -r.x * sa + r.y * ca);
         float th = atan(r.y, r.x);
         float k = floor((th + 0.5236) / 1.0472);
-        float thm = th - k * 1.0472;
+        vec2 ah = hash22(id + k * 3.1 + s);
+        vec2 ah2 = hash22(id + k * 7.7 + s + 2.0);
+        float thm = th - k * 1.0472 - (ah2.x - 0.5) * 0.45;
         vec2 rr = vec2(cos(thm), sin(thm)) * length(r);
         float breathe = 0.75 + 0.25 * sin(t * 0.8 + h.y * 40.0);
-        float len = (0.4 + 0.5 * hash12(id + k * 3.1 + s)) * grow * breathe;
-        acc = max(acc, frostArm(rr, len));
+        float len = (0.22 + 0.63 * ah.x) * (ah.y < 0.15 ? 0.35 : 1.0) * grow * breathe;
+        acc = max(acc, frostArm(rr, len, 8.0 + 7.0 * ah2.y, ah.y - 0.5, 0.55 + 0.9 * ah2.x));
       }
     }
   }
@@ -268,28 +291,32 @@ const FIRE = /* glsl */ `
 `;
 
 const FROST = /* glsl */ `
-  // Rime frost: feathery six-armed ice crystals (big and small) over a pale
-  // frosted haze. A ragged frost front creeps in from the edges, fills the
-  // area, then slowly pulls back, while each crystal breathes in and out.
+  // Rime frost: small, irregular feathery ice crystals over a pale frosted haze.
+  // A ragged frost front creeps in from the edges, fills the area, then slowly
+  // pulls back, while each crystal breathes in and out. Runs at half speed.
+  float tf = t * 0.5;
   float patches = fbm(p * 0.45 + seed);
   float depth = d / cell + (patches - 0.5) * 1.6;
-  float cycle = 0.5 - 0.5 * cos(t * 0.35);
+  float cycle = 0.5 - 0.5 * cos(tf * 0.35);
   float front = ext * (0.2 + 0.95 * cycle);
   float grow = smoothstep(front + 0.9, front - 0.9, depth);
-  float big = frostCrystals(p * 0.6, seed, grow, t);
-  float small = frostCrystals(p * 1.4 + 3.3, seed + 5.0, grow, t);
+  float big = frostCrystals(p * 0.9, seed, grow, tf);
+  float small = frostCrystals(p * 2.1 + 3.3, seed + 5.0, grow, tf);
   float edge = clamp(1.0 - d / (cell * 1.6), 0.0, 1.0);
   float cover = smoothstep(0.2, 0.8, patches * 0.9 + edge * 0.6) * (0.25 + 0.75 * grow);
-  float crystals = max(big, small * 0.7) * (0.45 + 0.55 * cover);
-  float mist = fbm(p * 0.8 + vec2(t * 0.07, -t * 0.04) - w * t * 0.15);
-  float shimmer = 0.85 + 0.15 * sin(t * 0.9 + patches * 6.0);
+  float crystals = max(big, small * 0.75) * (0.45 + 0.55 * cover);
+  float mist = fbm(p * 0.8 + vec2(tf * 0.07, -tf * 0.04) - w * tf * 0.15);
+  float shimmer = 0.85 + 0.15 * sin(tf * 0.9 + patches * 6.0);
   float haze = 0.15 + cover * 0.32 + mist * 0.15;
   col = mix(colA, colB, 0.6 + mist * 0.4);
   col = mix(col, colC, clamp(crystals + cover * 0.3, 0.0, 1.0));
   a = haze + crystals * 0.7 * shimmer + rim * 0.2;
-  float g1 = sparkles(p * 5.0, t * 1.3, 0.1) * (0.2 + cover);
-  col += colC * g1;
-  a = max(a, g1);
+  // Sparkle: scattered glints across the frost, plus fine glitter on the crystals
+  float g1 = starGlint(p * 2.6, tf * 2.2, 0.35) * (0.5 + cover);
+  float g2 = starGlint(p * 5.0 + 7.0, tf * 3.0, 0.4) * clamp(crystals * 1.5 + cover * 0.4, 0.0, 1.0);
+  float glint = clamp(g1 + g2, 0.0, 1.0);
+  col += colC * glint;
+  a = max(a, glint);
 `;
 
 const ARCANE = /* glsl */ `
