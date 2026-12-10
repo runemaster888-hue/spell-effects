@@ -179,7 +179,8 @@ export function areaOf(parent: Item): Vector2 {
   return { x: 0, y: 0 };
 }
 
-export function spellUniforms(data: SpellData, dpi: number, seedKey: string, area: Vector2) {
+export function spellUniforms(data: SpellData, dpi: number, parent: Item) {
+  const area = areaOf(parent);
   const [a, b, c] = data.customColor
     ? paletteFromColor(data.customColor)
     : getPreset(data.preset).colors;
@@ -193,7 +194,9 @@ export function spellUniforms(data: SpellData, dpi: number, seedKey: string, are
     { name: "speed", value: data.speed },
     { name: "intensity", value: data.opacity },
     { name: "dpi", value: dpi },
-    { name: "seed", value: seedFrom(seedKey) },
+    { name: "seed", value: seedFrom(parent.id) },
+    { name: "angle", value: (parent.rotation * Math.PI) / 180 },
+    { name: "scl", value: { x: parent.scale.x || 1, y: parent.scale.y || 1 } },
   ];
 }
 
@@ -211,17 +214,18 @@ export function buildSpellEffect(parent: Item, data: SpellData, dpi: number, att
   return builder
     .effectType("VIEWPORT")
     .position(parent.position)
-    .rotation(parent.rotation)
-    .scale(parent.scale)
+    // Rotation and scale are handled in the shader (see `angle` / `scl`)
+    .rotation(0)
+    .scale({ x: 1, y: 1 })
     .layer(parent.layer)
     .zIndex(parent.zIndex - 0.5)
     .visible(parent.visible)
     .locked(true)
     .disableHit(true)
     .disableAutoZIndex(true)
-    .disableAttachmentBehavior(["COPY"])
+    .disableAttachmentBehavior(["COPY", "ROTATION", "SCALE"])
     .sksl(SHADERS[getPreset(data.preset).id])
-    .uniforms(spellUniforms(data, dpi, parent.id, areaOf(parent)))
+    .uniforms(spellUniforms(data, dpi, parent))
     .metadata({ [EFFECT_KEY]: parent.id })
     .build();
 }
@@ -230,10 +234,10 @@ export function buildSpellEffect(parent: Item, data: SpellData, dpi: number, att
 export function applySpellToEffect(effect: Effect, parent: Item, data: SpellData, dpi: number) {
   const sksl = SHADERS[getPreset(data.preset).id];
   if (effect.sksl !== sksl) effect.sksl = sksl;
-  effect.uniforms = spellUniforms(data, dpi, parent.id, areaOf(parent));
+  effect.uniforms = spellUniforms(data, dpi, parent);
   effect.position = parent.position;
-  effect.rotation = parent.rotation;
-  effect.scale = parent.scale;
+  effect.rotation = 0;
+  effect.scale = { x: 1, y: 1 };
   effect.visible = parent.visible;
   effect.layer = parent.layer;
   effect.zIndex = parent.zIndex - 0.5;

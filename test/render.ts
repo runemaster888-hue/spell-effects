@@ -1,7 +1,7 @@
 // Compiles every shader with Skia (CanvasKit) and renders a contact sheet.
 // Each spell is drawn like Owlbear does it: a full-viewport shader whose `model`
-// uniform maps screen pixels into the shape's local space (inverse of its
-// position + rotation). The shape's outline is drawn on top in white so you can
+// uniform maps screen pixels to the shape's position; the shader then undoes
+// the shape's rotation (`angle`) and scale (`scl`). The shape's outline is drawn on top in white so you can
 // check that the animation fills it exactly.
 // Usage: node test/render.ts <time> <out.png>
 import CanvasKitInit from "canvaskit-wasm";
@@ -63,12 +63,11 @@ PRESETS.forEach((preset, row) => {
   shapes.forEach((s, i) => {
     const a = (s.rot * Math.PI) / 180;
     const [px, py] = [s.pos[0], s.pos[1] + oy];
-    // model = inverse(translate(px,py) * rotate(a)); column-major mat3
+    // The effect is unrotated, so model is just inverse(translate(px,py)); column-major mat3
     const c = Math.cos(a), sn = Math.sin(a);
-    const tx = -(c * px + sn * py), ty = -(-sn * px + c * py);
-    const model = [c, -sn, 0, sn, c, 0, tx, ty, 1];
+    const model = [1, 0, 0, 0, 1, 0, -px, -py, 1];
     const [ca, cb, cc] = preset.colors;
-    const u = [...model, ...s.area, time, s.code, ...ca, ...cb, ...cc, 1, 1, dpi, 0.37 + i];
+    const u = [...model, ...s.area, time, s.code, ...ca, ...cb, ...cc, 1, 1, dpi, 0.37 + i, a, 1, 1];
     const paint = new CK.Paint();
     paint.setShader(eff.makeShader(u));
     canvas.drawRect(CK.LTRBRect(0, oy - 10, CELL_W, oy + ROW_H - 10), paint);

@@ -27,6 +27,8 @@ uniform float speed;
 uniform float intensity;
 uniform float dpi;
 uniform float seed;
+uniform float angle; // the shape's rotation in radians
+uniform vec2 scl;    // the shape's scale
 
 // Hash without sine (Dave Hoskins) - stable for large inputs
 float hash12(vec2 p) {
@@ -164,7 +166,14 @@ float extentPx() {
 
 const MAIN_START = /* glsl */ `
 half4 main(float2 screen) {
-  vec2 coord = (model * vec3(screen, 1.0)).xy + areaOffset();
+  // The effect itself is never rotated or scaled; it sits on the shape's position
+  // and we undo the shape's rotation and scale here, so the result doesn't depend
+  // on how Owlbear transforms effects.
+  vec2 lp = (model * vec3(screen, 1.0)).xy;
+  float ca = cos(angle);
+  float sa = sin(angle);
+  lp = vec2(lp.x * ca + lp.y * sa, -lp.x * sa + lp.y * ca) / scl;
+  vec2 coord = lp + areaOffset();
   if (coord.x < 0.0 || coord.y < 0.0 || coord.x > area.x || coord.y > area.y) {
     return half4(0.0);
   }
