@@ -4,6 +4,6 @@
   "manifest_version": 1,
   "author": "Matt",
   "description": "Draw animated spell areas - circles, squares, cones and lines with fire, frost, lightning and more",
-  "icon": "icon.svg",
-  "background_url": "background.html"
+  "icon": "/spell-effects/icon.svg",
+  "background_url": "/spell-effects/background.html"
 }
