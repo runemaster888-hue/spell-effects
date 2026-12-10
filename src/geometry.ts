@@ -2,6 +2,8 @@ import {
   buildCurve,
   buildEffect,
   buildShape,
+  isCurve,
+  isShape,
   type Effect,
   type Item,
   type Vector2,
@@ -166,12 +168,24 @@ function seedFrom(id: string) {
   return ((h >>> 0) % 10000) / 100;
 }
 
-export function spellUniforms(data: SpellData, dpi: number, seedKey: string) {
+/** The shape's exact size in its own (unscaled) units: what the shader fills */
+export function areaOf(parent: Item): Vector2 {
+  if (isShape(parent)) return { x: parent.width, y: parent.height };
+  if (isCurve(parent) && parent.points.length) {
+    const xs = parent.points.map((p) => p.x);
+    const ys = parent.points.map((p) => p.y);
+    return { x: Math.max(...xs) - Math.min(...xs), y: Math.max(...ys) - Math.min(...ys) };
+  }
+  return { x: 0, y: 0 };
+}
+
+export function spellUniforms(data: SpellData, dpi: number, seedKey: string, area: Vector2) {
   const [a, b, c] = data.customColor
     ? paletteFromColor(data.customColor)
     : getPreset(data.preset).colors;
   const v3 = ([x, y, z]: number[]) => ({ x, y, z });
   return [
+    { name: "area", value: { x: area.x, y: area.y } },
     { name: "shape", value: SHAPE_CODES[data.shape] },
     { name: "colA", value: v3(a) },
     { name: "colB", value: v3(b) },
@@ -183,13 +197,18 @@ export function spellUniforms(data: SpellData, dpi: number, seedKey: string) {
   ];
 }
 
-/** The animated shader, attached to a spell shape. Always a local item. */
+/**
+ * The animated shader for a spell shape. Always a local item.
+ * It sits exactly on the shape (same position, rotation and scale) so the
+ * shader's `model` uniform maps screen pixels into the shape's own coordinates.
+ */
 export function buildSpellEffect(parent: Item, data: SpellData, dpi: number): Effect {
   return buildEffect()
-    .effectType("ATTACHMENT")
+    .effectType("VIEWPORT")
     .attachedTo(parent.id)
     .position(parent.position)
     .rotation(parent.rotation)
+    .scale(parent.scale)
     .layer(parent.layer)
     .zIndex(parent.zIndex - 0.5)
     .visible(parent.visible)
@@ -198,7 +217,7 @@ export function buildSpellEffect(parent: Item, data: SpellData, dpi: number): Ef
     .disableAutoZIndex(true)
     .disableAttachmentBehavior(["COPY"])
     .sksl(SHADERS[getPreset(data.preset).id])
-    .uniforms(spellUniforms(data, dpi, parent.id))
+    .uniforms(spellUniforms(data, dpi, parent.id, areaOf(parent)))
     .metadata({ [EFFECT_KEY]: parent.id })
     .build();
 }
@@ -207,7 +226,10 @@ export function buildSpellEffect(parent: Item, data: SpellData, dpi: number): Ef
 export function applySpellToEffect(effect: Effect, parent: Item, data: SpellData, dpi: number) {
   const sksl = SHADERS[getPreset(data.preset).id];
   if (effect.sksl !== sksl) effect.sksl = sksl;
-  effect.uniforms = spellUniforms(data, dpi, parent.id);
+  effect.uniforms = spellUniforms(data, dpi, parent.id, areaOf(parent));
+  effect.position = parent.position;
+  effect.rotation = parent.rotation;
+  effect.scale = parent.scale;
   effect.visible = parent.visible;
   effect.layer = parent.layer;
   effect.zIndex = parent.zIndex - 0.5;

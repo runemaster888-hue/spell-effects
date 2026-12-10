@@ -1,6 +1,7 @@
 import OBR, {
   buildLabel,
   isCurve,
+  isEffect,
   isLabel,
   isShape,
   type GridScale,
@@ -23,7 +24,13 @@ import {
   TOOL_ID,
   type ToolSettings,
 } from "./constants";
-import { buildSpellEffect, buildSpellShape, computeGeometry, type Geometry } from "./geometry";
+import {
+  applySpellToEffect,
+  buildSpellEffect,
+  buildSpellShape,
+  computeGeometry,
+  type Geometry,
+} from "./geometry";
 
 const MODES: { kind: ShapeKind; label: string }[] = [
   { kind: "circle", label: "Circle (sphere / radius)" },
@@ -44,6 +51,7 @@ interface Session {
   lineWidth: number;
   data: SpellData;
   parentId: string;
+  effectId: string;
   labelId: string;
   pointer: Vector2;
   altKey: boolean;
@@ -171,6 +179,7 @@ async function startSession(kind: ShapeKind, ctx: ToolContext, event: ToolEvent)
     lineWidth: settings.lineWidth || DEFAULT_SETTINGS.lineWidth,
     data,
     parentId: "",
+    effectId: "",
     labelId: "",
     pointer: event.pointerPosition,
     altKey: event.altKey,
@@ -194,6 +203,7 @@ async function startSession(kind: ShapeKind, ctx: ToolContext, event: ToolEvent)
     .disableHit(true)
     .build();
   s.parentId = parent.id;
+  s.effectId = effect.id;
   s.labelId = label.id;
   await OBR.scene.local.addItems([parent, effect, label]);
   return s;
@@ -203,12 +213,16 @@ async function applyPreview(s: Session) {
   const geo = { ...geometryFor(s), attachTo: undefined };
   const fresh = buildSpellShape(geo, s.data);
   const text = labelText(s, geo);
+  // Give the fresh shape the preview's id so the effect's seed stays the same while dragging
+  const shaped = { ...fresh, id: s.parentId };
   await OBR.scene.local.updateItems(
-    [s.parentId, s.labelId],
+    [s.parentId, s.effectId, s.labelId],
     (items) => {
       for (const item of items) {
         if (item.id === s.parentId) {
           copyShape(item, fresh);
+        } else if (item.id === s.effectId && isEffect(item)) {
+          applySpellToEffect(item, shaped, s.data, s.dpi);
         } else if (isLabel(item)) {
           item.position = { x: s.pointer.x, y: s.pointer.y - 24 };
           item.text.plainText = text;
@@ -239,7 +253,7 @@ function pump(s: Session) {
 }
 
 async function removePreview(s: Session) {
-  const local = await OBR.scene.local.getItems([s.parentId, s.labelId]);
+  const local = await OBR.scene.local.getItems([s.parentId, s.effectId, s.labelId]);
   const ids = local.map((i) => i.id);
   // The effect is attached to the preview shape; remove it explicitly as well
   const attachments = await OBR.scene.local.getItemAttachments([s.parentId]).catch(() => []);

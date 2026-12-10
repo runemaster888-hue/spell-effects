@@ -1,6 +1,6 @@
 import OBR, { isEffect, type Item } from "@owlbear-rodeo/sdk";
 import { EFFECT_KEY, type SpellData, SPELL_KEY } from "./constants";
-import { applySpellToEffect, buildSpellEffect } from "./geometry";
+import { applySpellToEffect, areaOf, buildSpellEffect } from "./geometry";
 
 /**
  * Every player runs this. It watches the shared scene for spell shapes and keeps
@@ -20,7 +20,17 @@ let queue: Promise<void> = Promise.resolve();
 let latestItems: Item[] | null = null;
 
 function signature(parent: Item, data: SpellData) {
-  return JSON.stringify([data, parent.visible, parent.layer, parent.zIndex, dpi]);
+  return JSON.stringify([
+    data,
+    parent.visible,
+    parent.layer,
+    parent.zIndex,
+    parent.position,
+    parent.rotation,
+    parent.scale,
+    areaOf(parent),
+    dpi,
+  ]);
 }
 
 async function reconcile(items: Item[]) {

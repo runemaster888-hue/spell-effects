@@ -1,9 +1,12 @@
 /**
  * SkSL shaders for the animated spell areas.
  *
- * Every effect is an ATTACHMENT effect, so `coord` runs from (0,0) to `size`
- * across the bounds of the shape it's attached to. Each preset is the shared
- * PRELUDE + one BODY dropped into the shared main().
+ * Every effect is a VIEWPORT effect placed on the spell shape's position and
+ * rotation (the same approach as Owlbear's own Ranges extension). The built-in
+ * `model` uniform turns each screen pixel into the shape's own local
+ * coordinates, and `area` holds the shape's exact size, so the animation lines
+ * up with the outline no matter how the shape is moved, rotated or scaled.
+ * Each preset is the shared PRELUDE + one BODY dropped into the shared main().
  *
  * Shape codes (uniform `shape`):
  *   0 = circle   (bounds are the circle's box)
@@ -13,7 +16,8 @@
  */
 
 const PRELUDE = /* glsl */ `
-uniform vec2 size;
+uniform mat3 model;
+uniform vec2 area;
 uniform float time;
 uniform float shape;
 uniform vec3 colA;
@@ -111,24 +115,37 @@ float sparkles(vec2 p, float t, float density) {
 // Distance (in world pixels) from q to the shape's edge; negative = outside
 float edgeDist(vec2 q) {
   if (shape < 0.5) {
-    float r = min(size.x, size.y) * 0.5;
-    return r - length(q - size * 0.5);
+    float r = min(area.x, area.y) * 0.5;
+    return r - length(q - area * 0.5);
   }
   if (shape > 1.5 && shape < 2.5) {
-    float k = (size.y * 0.5) / max(size.x, 1.0);
-    float y = abs(q.y - size.y * 0.5);
+    float k = (area.y * 0.5) / max(area.x, 1.0);
+    float y = abs(q.y - area.y * 0.5);
     float side = (k * q.x - y) / sqrt(1.0 + k * k);
-    return min(side, size.x - q.x);
+    return min(side, area.x - q.x);
   }
-  return min(min(q.x, size.x - q.x), min(q.y, size.y - q.y));
+  return min(min(q.x, area.x - q.x), min(q.y, area.y - q.y));
+}
+
+// Shift from the shape's local origin to the (0,0)-(area) box the shapes are defined in:
+// circles are centred on their position, squares start at their top-left,
+// cones and lines start at the caster in the middle of their left edge
+vec2 areaOffset() {
+  if (shape < 0.5) {
+    return area * 0.5;
+  }
+  if (shape > 1.5) {
+    return vec2(0.0, area.y * 0.5);
+  }
+  return vec2(0.0);
 }
 
 // Where the spell originates: centre for circle/square, caster for cone/line
 vec2 originPt() {
   if (shape > 1.5) {
-    return vec2(0.0, size.y * 0.5);
+    return vec2(0.0, area.y * 0.5);
   }
-  return size * 0.5;
+  return area * 0.5;
 }
 
 // Cone and line effects stream away from the caster
@@ -136,17 +153,21 @@ vec2 flowDir() {
   return shape > 1.5 ? vec2(1.0, 0.0) : vec2(0.0, 0.0);
 }
 
-// Rough size of the area in pixels (radius or length)
+// Rough area of the area in pixels (radius or length)
 float extentPx() {
   if (shape > 1.5) {
-    return size.x;
+    return area.x;
   }
-  return min(size.x, size.y) * 0.5;
+  return min(area.x, area.y) * 0.5;
 }
 `;
 
 const MAIN_START = /* glsl */ `
-half4 main(float2 coord) {
+half4 main(float2 screen) {
+  vec2 coord = (model * vec3(screen, 1.0)).xy + areaOffset();
+  if (coord.x < 0.0 || coord.y < 0.0 || coord.x > area.x || coord.y > area.y) {
+    return half4(0.0);
+  }
   float d = edgeDist(coord);
   if (d <= 0.0) {
     return half4(0.0);
