@@ -114,6 +114,55 @@ float sparkles(vec2 p, float t, float density) {
   return on * tw * tw * smoothstep(0.12, 0.0, d);
 }
 
+// One feathery frost arm along +x: a tapering spine with side fronds at 60 degrees
+float frostArm(vec2 r, float len) {
+  float u = r.x;
+  float v = abs(r.y);
+  if (u < 0.0 || u > len) {
+    return 0.0;
+  }
+  float tip = 1.0 - u / len;
+  float spine = smoothstep(0.02 + 0.035 * tip, 0.0, v);
+  // Fronds grow outward at 60 degrees; u0 is where each one leaves the spine
+  float u0 = u - v * 0.577;
+  float frond = 0.0;
+  if (u0 > 0.04 && u0 < len) {
+    float q = u0 * 11.0;
+    float dq = abs(fract(q + 0.5) - 0.5) / 11.0 * 0.866;
+    float reach = (len - u0) * 0.5;
+    frond = smoothstep(0.018, 0.0, dq) * smoothstep(reach, reach * 0.6, v);
+  }
+  return max(spine, frond * 0.75);
+}
+
+// A layer of scattered six-armed frost crystals (3x3 neighbours so they overlap)
+float frostCrystals(vec2 p, float s) {
+  vec2 g = floor(p);
+  vec2 f = fract(p);
+  float acc = 0.0;
+  for (int y = -1; y <= 1; y++) {
+    for (int x = -1; x <= 1; x++) {
+      vec2 o = vec2(float(x), float(y));
+      vec2 id = g + o;
+      vec2 h = hash22(id + s);
+      if (h.x < 0.8) {
+        vec2 r = f - (o + 0.15 + 0.7 * hash22(id + s + 11.0));
+        float ang = h.y * 6.2831;
+        float ca = cos(ang);
+        float sa = sin(ang);
+        r = vec2(r.x * ca + r.y * sa, -r.x * sa + r.y * ca);
+        float th = atan(r.y, r.x);
+        float k = floor((th + 0.5236) / 1.0472);
+        float thm = th - k * 1.0472;
+        vec2 rr = vec2(cos(thm), sin(thm)) * length(r);
+        float len = 0.4 + 0.5 * hash12(id + k * 3.1 + s);
+        acc = max(acc, frostArm(rr, len));
+      }
+    }
+  }
+  return acc;
+}
+
 // Distance (in world pixels) from q to the shape's edge; negative = outside
 float edgeDist(vec2 q) {
   if (shape < 0.5) {
@@ -216,16 +265,23 @@ const FIRE = /* glsl */ `
 `;
 
 const FROST = /* glsl */ `
-  vec2 v = voronoi(p * 0.85 + vec2(t * 0.03, -t * 0.02));
-  float edge = (1.0 - smoothstep(0.0, 0.06, v.y - v.x)) * (0.45 + 0.55 * fbm(p * 0.7 - t * 0.05));
-  float mist = fbm(p * 1.1 + vec2(t * 0.12, t * 0.05));
-  float shimmer = pow(0.5 + 0.5 * sin(dot(p, vec2(0.9, 0.5)) * 1.6 - t * 1.8), 6.0);
-  col = mix(colA, colB, mist);
-  col = mix(col, colC, clamp(edge * 0.75 + shimmer * 0.35, 0.0, 1.0));
-  a = 0.35 + mist * 0.25 + edge * 0.35 + rim * 0.3;
-  float s = sparkles(p * 4.0, t * 1.5, 0.18);
-  col += colC * s;
-  a = max(a, s);
+  // Rime frost: feathery six-armed ice crystals (big and small) over a pale
+  // frosted haze, thicker toward the edges, with drifting cold mist and glints
+  float big = frostCrystals(p * 0.6, seed);
+  float small = frostCrystals(p * 1.4 + 3.3, seed + 5.0);
+  float patches = fbm(p * 0.45 + seed);
+  float edge = clamp(1.0 - d / (cell * 1.6), 0.0, 1.0);
+  float cover = smoothstep(0.2, 0.8, patches * 0.9 + edge * 0.6);
+  float crystals = max(big, small * 0.7) * (0.45 + 0.55 * cover);
+  float mist = fbm(p * 0.8 + vec2(t * 0.07, -t * 0.04) - w * t * 0.15);
+  float shimmer = 0.85 + 0.15 * sin(t * 0.9 + patches * 6.0);
+  float haze = 0.18 + cover * 0.3 + mist * 0.15;
+  col = mix(colA, colB, 0.6 + mist * 0.4);
+  col = mix(col, colC, clamp(crystals + cover * 0.3, 0.0, 1.0));
+  a = haze + crystals * 0.7 * shimmer + rim * 0.2;
+  float g1 = sparkles(p * 5.0, t * 1.3, 0.1) * (0.4 + cover);
+  col += colC * g1;
+  a = max(a, g1);
 `;
 
 const ARCANE = /* glsl */ `
