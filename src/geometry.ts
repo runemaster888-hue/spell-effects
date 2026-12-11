@@ -19,7 +19,11 @@ const ART_COLORS: Record<string, string> = {
   lightning: "#6f8cff", storm: "#8fa6c8", sleet: "#bfe6ff", "wind-wall": "#dfefff", gust: "#dfefff",
   fog: "#dfe7ee", "stinking-cloud": "#7ad83a", darkness: "#5a3a7a", web: "#e8e8e8", entangle: "#5fae3a",
   grease: "#8a6a3a", tentacles: "#9a3ad8", daggers: "#7ab0ff", moonbeam: "#9ff0ff", guardians: "#ffd77a",
-  bless: "#ffe9a0",
+  bless: "#ffe9a0", "conjure-animals-wolves": "#5fe6a0", "conjure-animals-beasts": "#5fe6a0",
+  "conjure-animals-birds": "#5fe6a0", "conjure-animals-serpents": "#5fe6a0",
+  Spells: "#c9b8ff", "Fire & lava": "#ff8a2a", "Water & ice": "#8fd0ff", "Energy & arcane": "#a88bff",
+  "Nature & creatures": "#6fd06a", "Smoke, fog & wind": "#d8dee6", "Magic circles & runes": "#ffd060",
+  "Auras & markers": "#7fe0e0", Templates: "#c9b8ff", Other: "#ffffff",
 };
 
 export interface Geometry {
@@ -99,7 +103,7 @@ const OUTLINE_STYLE = {
 
 function spellColor(data: SpellData) {
   const art = getArt(data.art);
-  if (art && artClip(data.art, data.shape)) return ART_COLORS[art.id] ?? "#ffffff";
+  if (art && artClip(data.art, data.shape)) return ART_COLORS[art.id] ?? ART_COLORS[art.group] ?? "#ffffff";
   if (data.customColor) return data.customColor;
   return rgbToHex(getPreset(data.preset).colors[1]);
 }

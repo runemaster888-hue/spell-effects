@@ -3,12 +3,15 @@
 Draw animated spell areas on the map: **circle, square, cone, line and token auras**, with
 **Fire, Frost, Arcane, Poison, Lightning, Radiant and Necrotic** effects.
 
-Optionally, pick **animated art** instead: 20 looping hand-drawn spell animations
-(Fireball, Fire breath, Wall of fire, Lava, Lightning, Storm cloud, Sleet storm, Wind wall,
-Gust of wind, Fog cloud, Stinking cloud, Darkness, Web, Entangle, Grease, Black tentacles,
-Cloud of daggers, Moonbeam, Spirit guardians, Bless) from JB2A's free content. Each plays on
-the shapes it has an animation for (shown under it in Spell Settings); other shapes keep the
-drawn effect.
+Optionally, pick **animated art** instead: about 230 looping animations, searchable and
+grouped (Featured, Spells, Fire & lava, Water & ice, Energy & arcane, Nature & creatures,
+Smoke, fog & wind, Magic circles & runes, Auras & markers…). Almost all are JB2A's free
+content: area spells in their colour variants, bolts and beams (Eldritch blast, Fire bolt,
+Witch bolt, Scorching ray, Lightning bolt… drawn as a line from caster to target, with the
+clip made for the closest length), magic circles, auras and more. **Conjure animals** comes
+in four spectral packs (wolves, mixed beasts, birds, serpents) made for this extension from
+Battle Tokens art. Each animation plays on the shapes it has a clip for (shown under it in
+Spell Settings); other shapes keep the drawn effect.
 
 Everyone in the room sees the animation. Spells are ordinary drawings, so you
 can select, move, rotate, hide and delete them like any other shape.
@@ -30,16 +33,17 @@ can select, move, rotate, hide and delete them like any other shape.
 
 ## Animated art
 
-In **Spell Settings → Animated art**, pick an animation (pick it again, or **Off**, to go
+In **Spell Settings → Animated art**, search (e.g. "wolves", "fire line", "cone") or scroll
+the groups, and pick an animation (pick it again, or **Off**, to go
 back to the drawn effects; picking a drawn effect also turns art off). The symbols under
 each one show its shapes: ○ circle (and auras), □ square, ◁ cone, ━ line. Drawing a shape
 the art doesn't cover uses the drawn effect you have selected. Colour, speed and opacity
 only change drawn effects. Right-click → **Edit Spell Effect** switches existing spells
 between art and drawn effects.
 
-The animations are looping videos in `public/art/` (`src/art.ts` lists them and how each
-one sits in its frame). They are from [JB2A](https://www.patreon.com/JB2A)'s free content,
-licensed **CC BY-NC-SA 4.0**: free to use and share non-commercially with credit (see
+The animations are looping videos in `public/art/`. `src/art.ts` has the hand-tuned
+Featured list; `src/art-catalog.json` the rest (made by measuring each clip's frame). They are from [JB2A](https://www.patreon.com/JB2A)'s free content,
+licensed **CC BY-NC-SA 4.0** (Conjure animals is not JB2A's and has no such limit): free to use and share non-commercially with credit (see
 `public/art/CREDITS.md`). Don't sell anything that includes them. JB2A's Patreon has
 hundreds more, which can be added the same way for your own use.
 

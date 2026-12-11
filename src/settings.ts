@@ -9,7 +9,7 @@ import {
   type ToolSettings,
 } from "./constants";
 import { getPreset, PRESETS, rgbToHex } from "./presets";
-import { ART, artShapes } from "./art";
+import { ART, artShapes, artThumb, GROUPS } from "./art";
 
 /**
  * Popover UI. Two modes:
@@ -42,12 +42,15 @@ style.textContent = `
   input[type=checkbox] { accent-color: var(--accent); }
   .hint { color: var(--muted); font-size: 11px; margin-top: 12px; line-height: 1.4; }
   .hidden { display: none !important; }
-  .art { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .art button { border: 2px solid transparent; border-radius: 10px; padding: 2px 0 3px; cursor: pointer; background: rgba(0,0,0,0.25); color: var(--text); font: inherit; font-size: 10.5px; line-height: 1.15; }
+  .art { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .art button { border: 2px solid transparent; border-radius: 10px; padding: 2px 0 3px; cursor: pointer; background: rgba(0,0,0,0.25); color: var(--text); font: inherit; font-size: 10.5px; line-height: 1.15; overflow-wrap: anywhere; min-width: 0; }
   .art button img { display: block; width: 44px; height: 44px; margin: 2px auto 1px; object-fit: contain; }
   .art button small { display: block; color: var(--muted); font-size: 10px; letter-spacing: 1px; }
   .art button.active { border-color: var(--accent); }
   .art button.off { display: flex; align-items: center; justify-content: center; min-height: 68px; color: var(--muted); }
+  #artSearch { width: 100%; background: transparent; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; font: inherit; }
+  #artBox { max-height: 330px; overflow-y: auto; padding-right: 2px; }
+  .art-group { color: var(--muted); font-size: 11px; margin: 8px 0 4px; grid-column: 1 / -1; }
   .credit { color: var(--muted); font-size: 10.5px; margin-top: 6px; line-height: 1.35; }
   .credit a { color: var(--muted); }
 `;
@@ -69,8 +72,9 @@ app.innerHTML = `
   <div class="presets" id="presets"></div>
 
   <div class="label"><span>Animated art</span><span>shapes</span></div>
-  <div class="art" id="art"></div>
-  <div class="credit">Art plays on the shapes shown under it (○ circle, □ square, ◁ cone, ━ line; auras use ○); other shapes use the drawn effect above. Colour, speed and opacity change drawn effects only. Animations by <a href="https://www.patreon.com/JB2A" target="_blank" rel="noopener">JB2A</a>, free content, CC BY-NC-SA 4.0.</div>
+  <input id="artSearch" type="search" placeholder="Search ${ART.length} animations (fire, wolves, line…)" />
+  <div id="artBox"><div class="art" id="art"></div></div>
+  <div class="credit">Art plays on the shapes shown under it (○ circle, □ square, ◁ cone, ━ line; auras use ○); other shapes use the drawn effect above. Colour, speed and opacity change drawn effects only. Animations by <a href="https://www.patreon.com/JB2A" target="_blank" rel="noopener">JB2A</a> (free content, CC BY-NC-SA 4.0), except Conjure animals, made for this extension.</div>
 
   <div class="label">Colour</div>
   <div class="row">
@@ -129,7 +133,12 @@ for (const preset of PRESETS) {
 }
 
 const artEl = $("art");
-{
+const artSearch = $<HTMLInputElement>("artSearch");
+const shapeWords: Record<string, string> = { "○ □": "circle square aura round", "◁": "cone", "━": "line wall beam bolt ray" };
+function makeArtButtons() {
+  artEl.innerHTML = "";
+  const q = artSearch.value.trim().toLowerCase();
+  const terms = q.split(/\s+/).filter(Boolean);
   const off = document.createElement("button");
   off.className = "off";
   off.dataset.id = "";
@@ -140,20 +149,36 @@ const artEl = $("art");
     render();
     save(true);
   };
-  artEl.appendChild(off);
+  if (!q) artEl.appendChild(off);
+  for (const group of GROUPS) {
+    const list = ART.filter((art) => {
+      if (art.group !== group) return false;
+      if (!terms.length) return true;
+      const shapes = artShapes(art).split(" ").map((x) => shapeWords[x] ?? "").join(" ");
+      const hay = `${art.label} ${art.group} ${art.id} ${shapes} ${shapeWords[artShapes(art)] ?? ""}`.toLowerCase();
+      return terms.every((t) => hay.includes(t));
+    });
+    if (!list.length) continue;
+    const head = document.createElement("div");
+    head.className = "art-group";
+    head.textContent = `${group} (${list.length})`;
+    artEl.appendChild(head);
+    for (const art of list) {
+      const btn = document.createElement("button");
+      btn.dataset.id = art.id;
+      btn.title = art.label;
+      btn.innerHTML = `<img alt="" loading="lazy" src="${asset(`art/thumbs/${artThumb(art)}.webp`)}"><span>${art.label}</span><small>${artShapes(art)}</small>`;
+      btn.onclick = () => {
+        state.art = state.art === art.id ? null : art.id;
+        render();
+        save(true);
+      };
+      artEl.appendChild(btn);
+    }
+  }
+  render();
 }
-for (const art of ART) {
-  const btn = document.createElement("button");
-  btn.dataset.id = art.id;
-  btn.title = art.label;
-  btn.innerHTML = `<img alt="" loading="lazy" src="${asset(`art/thumbs/${(art.round ?? art.cone ?? art.line)!.file}.webp`)}"><span>${art.label}</span><small>${artShapes(art)}</small>`;
-  btn.onclick = () => {
-    state.art = state.art === art.id ? null : art.id;
-    render();
-    save(true);
-  };
-  artEl.appendChild(btn);
-}
+artSearch.oninput = () => makeArtButtons();
 
 function render() {
   for (const el of presetsEl.querySelectorAll<HTMLElement>(".preset")) {
@@ -251,4 +276,4 @@ OBR.onReady(async () => {
   render();
 });
 
-render();
+makeArtButtons();

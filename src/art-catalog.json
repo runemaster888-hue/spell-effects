@@ -1,0 +1,3870 @@
+[
+{
+"id": "burninghands-01-regular-orange",
+"label": "Burning hands (orange)",
+"group": "Spells",
+"shape": "cone",
+"clips": [
+{
+"file": "burninghands-01-regular-orange",
+"w": 600,
+"h": 600,
+"x0": 0.028,
+"x1": 1.0,
+"yfill": 0.94
+}
+]
+},
+{
+"id": "detectmagiccircle-01-regular-blue",
+"label": "Detect magic (circle, blue)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "detectmagiccircle-01-regular-blue",
+"w": 1200,
+"h": 1200,
+"fill": 0.964
+}
+]
+},
+{
+"id": "detectmagiccone-01-regular-blue",
+"label": "Detect magic (cone, blue)",
+"group": "Spells",
+"shape": "cone",
+"clips": [
+{
+"file": "detectmagiccone-01-regular-blue-5ft",
+"w": 300,
+"h": 300,
+"ft": 5,
+"x0": 0.32,
+"x1": 0.89,
+"yfill": 0.65
+},
+{
+"file": "detectmagiccone-01-regular-blue-15ft",
+"w": 500,
+"h": 500,
+"ft": 15,
+"x0": 0.21,
+"x1": 0.832,
+"yfill": 0.77
+},
+{
+"file": "detectmagiccone-01-regular-blue-30ft",
+"w": 800,
+"h": 800,
+"ft": 30,
+"x0": 0.13,
+"x1": 0.854,
+"yfill": 0.922
+}
+]
+},
+{
+"id": "entangle-01-brown",
+"label": "Entangle (brown)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "entangle-01-brown",
+"w": 400,
+"h": 400,
+"fill": 0.97
+}
+]
+},
+{
+"id": "entangle-01-green",
+"label": "Entangle (green)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "entangle-01-green",
+"w": 400,
+"h": 400,
+"fill": 0.97
+}
+]
+},
+{
+"id": "entangle-01-yellow",
+"label": "Entangle (yellow)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "entangle-01-yellow",
+"w": 400,
+"h": 400,
+"fill": 0.97
+}
+]
+},
+{
+"id": "guidingbolt-01-regular-blueyellow",
+"label": "Guiding bolt (blue yellow)",
+"group": "Spells",
+"shape": "line",
+"clips": [
+{
+"file": "guidingbolt-01-regular-blueyellow-5ft",
+"w": 600,
+"h": 400,
+"ft": 5,
+"x0": 0.228,
+"x1": 0.89,
+"yfill": 0.722
+},
+{
+"file": "guidingbolt-01-regular-blueyellow-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.137,
+"x1": 0.964,
+"yfill": 0.942
+},
+{
+"file": "guidingbolt-01-regular-blueyellow-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.086,
+"x1": 0.957,
+"yfill": 0.72
+},
+{
+"file": "guidingbolt-01-regular-blueyellow-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.049,
+"x1": 0.978,
+"yfill": 0.765
+}
+]
+},
+{
+"id": "magicmissile-01-regular-purple-01",
+"label": "Magic missile (purple)",
+"group": "Spells",
+"shape": "line",
+"clips": [
+{
+"file": "magicmissile-01-regular-purple-01-5ft",
+"w": 600,
+"h": 400,
+"ft": 5,
+"x0": 0.325,
+"x1": 0.795,
+"yfill": 0.49
+},
+{
+"file": "magicmissile-01-regular-purple-01-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.195,
+"x1": 0.866,
+"yfill": 0.42
+},
+{
+"file": "magicmissile-01-regular-purple-01-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.122,
+"x1": 0.917,
+"yfill": 0.408
+},
+{
+"file": "magicmissile-01-regular-purple-01-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.07,
+"x1": 0.956,
+"yfill": 0.52
+}
+]
+},
+{
+"id": "shield-01-regular-blue",
+"label": "Shield (blue)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "shield-01-regular-blue",
+"w": 400,
+"h": 400,
+"fill": 0.76
+}
+]
+},
+{
+"id": "cloud01-01-regular-pink",
+"label": "Sleep (pink)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "cloud01-01-regular-pink",
+"w": 400,
+"h": 400,
+"fill": 0.765
+}
+]
+},
+{
+"id": "cloud01-02-regular-pink",
+"label": "Sleep (alt, pink)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "cloud01-02-regular-pink",
+"w": 400,
+"h": 400,
+"fill": 0.762
+}
+]
+},
+{
+"id": "witchbolt-01-regular-blue",
+"label": "Witch bolt (blue)",
+"group": "Spells",
+"shape": "line",
+"clips": [
+{
+"file": "witchbolt-01-regular-blue-5ft",
+"w": 600,
+"h": 400,
+"ft": 5,
+"x0": 0.25,
+"x1": 0.732,
+"yfill": 0.56
+},
+{
+"file": "witchbolt-01-regular-blue-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.158,
+"x1": 0.837,
+"yfill": 0.55
+},
+{
+"file": "witchbolt-01-regular-blue-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.111,
+"x1": 0.905,
+"yfill": 0.602
+},
+{
+"file": "witchbolt-01-regular-blue-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.069,
+"x1": 0.945,
+"yfill": 0.622
+}
+]
+},
+{
+"id": "cloudofdaggers-01-light-green",
+"label": "Cloud of daggers (green)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "cloudofdaggers-01-light-green",
+"w": 400,
+"h": 400,
+"fill": 0.932
+}
+]
+},
+{
+"id": "cloudofdaggers-01-light-orange",
+"label": "Cloud of daggers (orange)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "cloudofdaggers-01-light-orange",
+"w": 400,
+"h": 400,
+"fill": 0.93
+}
+]
+},
+{
+"id": "cloudofdaggers-01-light-purple",
+"label": "Cloud of daggers (purple)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "cloudofdaggers-01-light-purple",
+"w": 400,
+"h": 400,
+"fill": 0.935
+}
+]
+},
+{
+"id": "cloudofdaggers-01-light-red",
+"label": "Cloud of daggers (red)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "cloudofdaggers-01-light-red",
+"w": 400,
+"h": 400,
+"fill": 0.932
+}
+]
+},
+{
+"id": "cloudofdaggers-01-light-yellow",
+"label": "Cloud of daggers (yellow)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "cloudofdaggers-01-light-yellow",
+"w": 400,
+"h": 400,
+"fill": 0.935
+}
+]
+},
+{
+"id": "darkness-01-green",
+"label": "Darkness (green)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "darkness-01-green",
+"w": 600,
+"h": 600,
+"fill": 0.993
+}
+]
+},
+{
+"id": "flamingsphere-01-blue",
+"label": "Flaming sphere (blue)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "flamingsphere-01-blue",
+"w": 200,
+"h": 200,
+"fill": 0.945
+}
+]
+},
+{
+"id": "flamingsphere-01-green",
+"label": "Flaming sphere (green)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "flamingsphere-01-green",
+"w": 200,
+"h": 200,
+"fill": 0.945
+}
+]
+},
+{
+"id": "flamingsphere-01-orange",
+"label": "Flaming sphere (orange)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "flamingsphere-01-orange",
+"w": 200,
+"h": 200,
+"fill": 0.94
+}
+]
+},
+{
+"id": "flamingsphere-01-pink",
+"label": "Flaming sphere (pink)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "flamingsphere-01-pink",
+"w": 200,
+"h": 200,
+"fill": 0.945
+}
+]
+},
+{
+"id": "flamingsphere-01-purple",
+"label": "Flaming sphere (purple)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "flamingsphere-01-purple",
+"w": 200,
+"h": 200,
+"fill": 0.95
+}
+]
+},
+{
+"id": "flamingsphere-01-red",
+"label": "Flaming sphere (red)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "flamingsphere-01-red",
+"w": 200,
+"h": 200,
+"fill": 0.945
+}
+]
+},
+{
+"id": "flamingsphere-02-orange",
+"label": "Flaming sphere (alt, orange)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "flamingsphere-02-orange",
+"w": 400,
+"h": 400,
+"fill": 0.918
+}
+]
+},
+{
+"id": "flamingsphere-01-greentoblue",
+"label": "Flaming sphere (green to blue)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "flamingsphere-01-greentoblue",
+"w": 200,
+"h": 200,
+"fill": 0.955
+}
+]
+},
+{
+"id": "flamingsphere-01-rainbow",
+"label": "Flaming sphere (rainbow)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "flamingsphere-01-rainbow",
+"w": 200,
+"h": 200,
+"fill": 0.945
+}
+]
+},
+{
+"id": "gustofwind-01-white-veryfast",
+"label": "Gust of wind (fast, white)",
+"group": "Spells",
+"shape": "line",
+"clips": [
+{
+"file": "gustofwind-01-white-veryfast",
+"w": 1200,
+"h": 200,
+"x0": 0.0,
+"x1": 0.999,
+"yfill": 1.0
+}
+]
+},
+{
+"id": "scorchingray-01-regular-orange",
+"label": "Scorching ray (orange)",
+"group": "Spells",
+"shape": "line",
+"clips": [
+{
+"file": "scorchingray-01-regular-orange-5ft",
+"w": 600,
+"h": 400,
+"ft": 5,
+"x0": 0.383,
+"x1": 0.973,
+"yfill": 0.558
+},
+{
+"file": "scorchingray-01-regular-orange-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.23,
+"x1": 0.967,
+"yfill": 0.55
+},
+{
+"file": "scorchingray-01-regular-orange-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.138,
+"x1": 0.95,
+"yfill": 0.548
+},
+{
+"file": "scorchingray-01-regular-orange-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.083,
+"x1": 0.964,
+"yfill": 0.55
+}
+]
+},
+{
+"id": "web-01-white-02",
+"label": "Web (alt, white)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "web-01-white-02",
+"w": 400,
+"h": 400,
+"fill": 0.965
+}
+]
+},
+{
+"id": "calllightning-01-blueorange",
+"label": "Call lightning (blue orange)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "calllightning-01-blueorange",
+"w": 1000,
+"h": 1000,
+"fill": 0.973
+}
+]
+},
+{
+"id": "calllightning-01-green",
+"label": "Call lightning (green)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "calllightning-01-green",
+"w": 1000,
+"h": 1000,
+"fill": 0.973
+}
+]
+},
+{
+"id": "calllightning-01-pinkyellow",
+"label": "Call lightning (pink yellow)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "calllightning-01-pinkyellow",
+"w": 1000,
+"h": 1000,
+"fill": 0.973
+}
+]
+},
+{
+"id": "calllightning-01-purple",
+"label": "Call lightning (purple)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "calllightning-01-purple",
+"w": 1000,
+"h": 1000,
+"fill": 0.972
+}
+]
+},
+{
+"id": "calllightning-01-red",
+"label": "Call lightning (red)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "calllightning-01-red",
+"w": 1000,
+"h": 1000,
+"fill": 0.973
+}
+]
+},
+{
+"id": "calllightning-01-yellow",
+"label": "Call lightning (yellow)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "calllightning-01-yellow",
+"w": 1000,
+"h": 1000,
+"fill": 0.973
+}
+]
+},
+{
+"id": "fireballbeam-01-orange",
+"label": "Fireball beam (orange)",
+"group": "Spells",
+"shape": "line",
+"clips": [
+{
+"file": "fireballbeam-01-orange-5ft",
+"w": 600,
+"h": 400,
+"ft": 5,
+"x0": 0.35,
+"x1": 0.712,
+"yfill": 0.243
+},
+{
+"file": "fireballbeam-01-orange-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.228,
+"x1": 0.827,
+"yfill": 0.25
+},
+{
+"file": "fireballbeam-01-orange-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.142,
+"x1": 0.894,
+"yfill": 0.25
+},
+{
+"file": "fireballbeam-01-orange-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.081,
+"x1": 0.939,
+"yfill": 0.248
+}
+]
+},
+{
+"id": "lightningbolt-01-regular-blue",
+"label": "Lightning bolt (blue)",
+"group": "Spells",
+"shape": "line",
+"clips": [
+{
+"file": "lightningbolt-01-regular-blue",
+"w": 4000,
+"h": 200,
+"x0": 0.006,
+"x1": 0.995,
+"yfill": 0.98
+}
+]
+},
+{
+"id": "sleetstorm-02-blue",
+"label": "Sleet storm (alt, blue)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "sleetstorm-02-blue",
+"w": 800,
+"h": 800,
+"fill": 0.952
+}
+]
+},
+{
+"id": "walloffire-01-blue",
+"label": "Wall of fire (blue)",
+"group": "Spells",
+"shape": "line",
+"clips": [
+{
+"file": "walloffire-01-blue",
+"w": 500,
+"h": 100,
+"x0": 0.01,
+"x1": 0.992,
+"yfill": 0.38
+}
+]
+},
+{
+"id": "walloffire-01-blue-ring",
+"label": "Wall of fire (ring, blue)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "walloffire-01-blue-ring",
+"w": 400,
+"h": 400,
+"fill": 0.985
+}
+]
+},
+{
+"id": "antilifeshell-01-blue-nocircle",
+"label": "Antilife shell (no circle, blue)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "antilifeshell-01-blue-nocircle",
+"w": 400,
+"h": 400,
+"fill": 1.0
+}
+]
+},
+{
+"id": "coneofcold-01-regular-blue",
+"label": "Cone of cold (blue)",
+"group": "Spells",
+"shape": "cone",
+"clips": [
+{
+"file": "coneofcold-01-regular-blue",
+"w": 600,
+"h": 600,
+"x0": 0.045,
+"x1": 0.968,
+"yfill": 0.758
+}
+]
+},
+{
+"id": "wallofforce-01-grey-sphere",
+"label": "Wall of force (sphere, grey)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "wallofforce-01-grey-sphere",
+"w": 400,
+"h": 400,
+"fill": 0.99
+}
+]
+},
+{
+"id": "wallofforce-01-grey-v",
+"label": "Wall of force (wall, grey)",
+"group": "Spells",
+"shape": "line",
+"clips": [
+{
+"file": "wallofforce-01-grey-v",
+"w": 200,
+"h": 25,
+"x0": 0.0,
+"x1": 1.0,
+"yfill": 1.0
+}
+]
+},
+{
+"id": "chainlightning-01-regular-blue-primary",
+"label": "Chain lightning (primary, blue)",
+"group": "Spells",
+"shape": "line",
+"clips": [
+{
+"file": "chainlightning-01-regular-blue-primary-5ft",
+"w": 600,
+"h": 400,
+"ft": 5,
+"x0": 0.325,
+"x1": 0.863,
+"yfill": 0.592
+},
+{
+"file": "chainlightning-01-regular-blue-primary-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.196,
+"x1": 0.956,
+"yfill": 0.542
+},
+{
+"file": "chainlightning-01-regular-blue-primary-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.121,
+"x1": 0.953,
+"yfill": 0.885
+},
+{
+"file": "chainlightning-01-regular-blue-primary-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.069,
+"x1": 0.99,
+"yfill": 0.655
+}
+]
+},
+{
+"id": "disintegrate-01-regular-green01",
+"label": "Disintegrate (green)",
+"group": "Spells",
+"shape": "line",
+"clips": [
+{
+"file": "disintegrate-01-regular-green01-5ft",
+"w": 600,
+"h": 400,
+"ft": 5,
+"x0": 0.273,
+"x1": 0.918,
+"yfill": 0.702
+},
+{
+"file": "disintegrate-01-regular-green01-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.184,
+"x1": 0.951,
+"yfill": 0.708
+},
+{
+"file": "disintegrate-01-regular-green01-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.115,
+"x1": 0.97,
+"yfill": 0.695
+},
+{
+"file": "disintegrate-01-regular-green01-45ft",
+"w": 2200,
+"h": 400,
+"ft": 45,
+"x0": 0.084,
+"x1": 0.972,
+"yfill": 0.645
+},
+{
+"file": "disintegrate-01-regular-green01-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.066,
+"x1": 0.98,
+"yfill": 0.678
+}
+]
+},
+{
+"id": "whirlwind-01-bluegrey-01",
+"label": "Whirlwind (blue grey)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "whirlwind-01-bluegrey-01",
+"w": 400,
+"h": 400,
+"fill": 0.888
+}
+]
+},
+{
+"id": "dancinglights-01-blueyellow",
+"label": "Dancing lights (blue yellow)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "dancinglights-01-blueyellow",
+"w": 200,
+"h": 200,
+"fill": 0.84
+}
+]
+},
+{
+"id": "dancinglights-01-green",
+"label": "Dancing lights (green)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "dancinglights-01-green",
+"w": 200,
+"h": 200,
+"fill": 0.84
+}
+]
+},
+{
+"id": "dancinglights-01-pink",
+"label": "Dancing lights (pink)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "dancinglights-01-pink",
+"w": 200,
+"h": 200,
+"fill": 0.85
+}
+]
+},
+{
+"id": "dancinglights-01-red",
+"label": "Dancing lights (red)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "dancinglights-01-red",
+"w": 200,
+"h": 200,
+"fill": 0.84
+}
+]
+},
+{
+"id": "dancinglights-01-yellow",
+"label": "Dancing lights (yellow)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "dancinglights-01-yellow",
+"w": 200,
+"h": 200,
+"fill": 0.84
+}
+]
+},
+{
+"id": "eldritchblast-01-regular-purple",
+"label": "Eldritch blast (purple)",
+"group": "Spells",
+"shape": "line",
+"clips": [
+{
+"file": "eldritchblast-01-regular-purple-5ft",
+"w": 600,
+"h": 400,
+"ft": 5,
+"x0": 0.03,
+"x1": 0.945,
+"yfill": 0.732
+},
+{
+"file": "eldritchblast-01-regular-purple-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.018,
+"x1": 0.945,
+"yfill": 0.737
+},
+{
+"file": "eldritchblast-01-regular-purple-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.011,
+"x1": 0.966,
+"yfill": 0.738
+},
+{
+"file": "eldritchblast-01-regular-purple-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.007,
+"x1": 0.98,
+"yfill": 0.732
+}
+]
+},
+{
+"id": "firebolt-01-regular-orange",
+"label": "Fire bolt (orange)",
+"group": "Spells",
+"shape": "line",
+"clips": [
+{
+"file": "firebolt-01-regular-orange-5ft",
+"w": 600,
+"h": 400,
+"ft": 5,
+"x0": 0.248,
+"x1": 0.835,
+"yfill": 0.48
+},
+{
+"file": "firebolt-01-regular-orange-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.21,
+"x1": 0.939,
+"yfill": 0.538
+},
+{
+"file": "firebolt-01-regular-orange-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.136,
+"x1": 0.938,
+"yfill": 0.512
+},
+{
+"file": "firebolt-01-regular-orange-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.079,
+"x1": 0.965,
+"yfill": 0.535
+}
+]
+},
+{
+"id": "rayoffrost-01-regular-blue",
+"label": "Ray of frost (blue)",
+"group": "Spells",
+"shape": "line",
+"clips": [
+{
+"file": "rayoffrost-01-regular-blue-5ft",
+"w": 600,
+"h": 400,
+"ft": 5,
+"x0": 0.26,
+"x1": 0.975,
+"yfill": 0.585
+},
+{
+"file": "rayoffrost-01-regular-blue-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.181,
+"x1": 0.984,
+"yfill": 0.585
+},
+{
+"file": "rayoffrost-01-regular-blue-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.113,
+"x1": 0.991,
+"yfill": 0.587
+},
+{
+"file": "rayoffrost-01-regular-blue-45ft",
+"w": 2200,
+"h": 400,
+"ft": 45,
+"x0": 0.082,
+"x1": 0.99,
+"yfill": 0.588
+},
+{
+"file": "rayoffrost-01-regular-blue-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.065,
+"x1": 0.995,
+"yfill": 0.587
+}
+]
+},
+{
+"id": "tollthedead-01-regular-green",
+"label": "Toll the dead (green)",
+"group": "Spells",
+"shape": "round",
+"clips": [
+{
+"file": "tollthedead-01-regular-green",
+"w": 400,
+"h": 400,
+"fill": 0.982
+}
+]
+},
+{
+"id": "butterfliesloop01-01-regular-bluepurple",
+"label": "Butterflies (blue purple)",
+"group": "Nature & creatures",
+"shape": "round",
+"clips": [
+{
+"file": "butterfliesloop01-01-regular-bluepurple",
+"w": 600,
+"h": 600,
+"fill": 0.848
+}
+]
+},
+{
+"id": "butterflies-01-regular-orange-many",
+"label": "Butterflies many (orange)",
+"group": "Nature & creatures",
+"shape": "round",
+"clips": [
+{
+"file": "butterflies-01-regular-orange-many",
+"w": 400,
+"h": 400,
+"fill": 0.88
+}
+]
+},
+{
+"id": "tile-disk-blackhole-outwardloop-001-001-blue-8x8",
+"label": "Black hole outward (blue)",
+"group": "Energy & arcane",
+"shape": "round",
+"clips": [
+{
+"file": "tile-disk-blackhole-outwardloop-001-001-blue-8x8",
+"w": 800,
+"h": 800,
+"fill": 0.946
+}
+]
+},
+{
+"id": "batsloop01-01-regular-red",
+"label": "Bats (red)",
+"group": "Nature & creatures",
+"shape": "round",
+"clips": [
+{
+"file": "batsloop01-01-regular-red",
+"w": 600,
+"h": 600,
+"fill": 0.912
+}
+]
+},
+{
+"id": "fairiesloop01-01-regular-bluepurple",
+"label": "Fairies (blue purple)",
+"group": "Nature & creatures",
+"shape": "round",
+"clips": [
+{
+"file": "fairiesloop01-01-regular-bluepurple",
+"w": 600,
+"h": 600,
+"fill": 0.765
+}
+]
+},
+{
+"id": "energybeam-01-regular-blue",
+"label": "Energy beam (blue)",
+"group": "Energy & arcane",
+"shape": "line",
+"clips": [
+{
+"file": "energybeam-01-regular-blue-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.237,
+"x1": 0.832,
+"yfill": 0.473
+},
+{
+"file": "energybeam-01-regular-blue-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.151,
+"x1": 0.884,
+"yfill": 0.483
+},
+{
+"file": "energybeam-01-regular-blue-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.083,
+"x1": 0.941,
+"yfill": 0.508
+}
+]
+},
+{
+"id": "energybeam-02-regular-bluepink",
+"label": "Energy beam (blue pink)",
+"group": "Energy & arcane",
+"shape": "line",
+"clips": [
+{
+"file": "energybeam-02-regular-bluepink-5ft",
+"w": 600,
+"h": 400,
+"ft": 5,
+"x0": 0.22,
+"x1": 0.78,
+"yfill": 0.268
+},
+{
+"file": "energybeam-02-regular-bluepink-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.136,
+"x1": 0.869,
+"yfill": 0.295
+},
+{
+"file": "energybeam-02-regular-bluepink-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.082,
+"x1": 0.922,
+"yfill": 0.305
+},
+{
+"file": "energybeam-02-regular-bluepink-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.048,
+"x1": 0.946,
+"yfill": 0.433
+}
+]
+},
+{
+"id": "energybeam-03-regular-bluepink",
+"label": "Energy beam (blue pink) 2",
+"group": "Energy & arcane",
+"shape": "line",
+"clips": [
+{
+"file": "energybeam-03-regular-bluepink-5ft",
+"w": 600,
+"h": 400,
+"ft": 5,
+"x0": 0.227,
+"x1": 0.775,
+"yfill": 0.208
+},
+{
+"file": "energybeam-03-regular-bluepink-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.144,
+"x1": 0.867,
+"yfill": 0.23
+},
+{
+"file": "energybeam-03-regular-bluepink-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.093,
+"x1": 0.917,
+"yfill": 0.255
+},
+{
+"file": "energybeam-03-regular-bluepink-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.051,
+"x1": 0.944,
+"yfill": 0.328
+}
+]
+},
+{
+"id": "energyconduitcircle-01-regular-bluepurple",
+"label": "Energy conduit circle (blue purple)",
+"group": "Energy & arcane",
+"shape": "line",
+"clips": [
+{
+"file": "energyconduitcircle-01-regular-bluepurple-5ft",
+"w": 600,
+"h": 400,
+"ft": 5,
+"x0": 0.228,
+"x1": 0.773,
+"yfill": 0.55
+},
+{
+"file": "energyconduitcircle-01-regular-bluepurple-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.144,
+"x1": 0.872,
+"yfill": 0.73
+},
+{
+"file": "energyconduitcircle-01-regular-bluepurple-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.091,
+"x1": 0.917,
+"yfill": 0.742
+},
+{
+"file": "energyconduitcircle-01-regular-bluepurple-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.052,
+"x1": 0.911,
+"yfill": 0.742
+}
+]
+},
+{
+"id": "energyfield-01-regular-blue",
+"label": "Energy field (blue)",
+"group": "Energy & arcane",
+"shape": "round",
+"clips": [
+{
+"file": "energyfield-01-regular-blue",
+"w": 600,
+"h": 600,
+"fill": 0.977
+}
+]
+},
+{
+"id": "energystrandin01-01-regular-green",
+"label": "Energy strand in (green)",
+"group": "Energy & arcane",
+"shape": "round",
+"clips": [
+{
+"file": "energystrandin01-01-regular-green",
+"w": 600,
+"h": 600,
+"fill": 0.89
+}
+]
+},
+{
+"id": "energystrand-01-regular-purple",
+"label": "Energy strand (purple)",
+"group": "Energy & arcane",
+"shape": "line",
+"clips": [
+{
+"file": "energystrand-01-regular-purple-5ft",
+"w": 600,
+"h": 400,
+"ft": 5,
+"x0": 0.375,
+"x1": 0.66,
+"yfill": 0.188
+},
+{
+"file": "energystrand-01-regular-purple-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.246,
+"x1": 0.789,
+"yfill": 0.262
+},
+{
+"file": "energystrand-01-regular-purple-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.156,
+"x1": 0.869,
+"yfill": 0.29
+},
+{
+"file": "energystrand-01-regular-purple-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.088,
+"x1": 0.929,
+"yfill": 0.438
+}
+]
+},
+{
+"id": "energystrand-multiple01-regular-purple",
+"label": "Energy strand multiple (purple)",
+"group": "Energy & arcane",
+"shape": "line",
+"clips": [
+{
+"file": "energystrand-multiple01-regular-purple-5ft",
+"w": 600,
+"h": 400,
+"ft": 5,
+"x0": 0.355,
+"x1": 0.677,
+"yfill": 0.478
+},
+{
+"file": "energystrand-multiple01-regular-purple-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.239,
+"x1": 0.802,
+"yfill": 0.742
+},
+{
+"file": "energystrand-multiple01-regular-purple-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.146,
+"x1": 0.878,
+"yfill": 0.955
+},
+{
+"file": "energystrand-multiple01-regular-purple-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.08,
+"x1": 0.932,
+"yfill": 0.968
+}
+]
+},
+{
+"id": "energystrand-multiple02-regular-bluepink",
+"label": "Energy strand multiple (blue pink)",
+"group": "Energy & arcane",
+"shape": "line",
+"clips": [
+{
+"file": "energystrand-multiple02-regular-bluepink-5ft",
+"w": 600,
+"h": 400,
+"ft": 5,
+"x0": 0.267,
+"x1": 0.763,
+"yfill": 0.13
+},
+{
+"file": "energystrand-multiple02-regular-bluepink-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.206,
+"x1": 0.848,
+"yfill": 0.157
+},
+{
+"file": "energystrand-multiple02-regular-bluepink-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.132,
+"x1": 0.908,
+"yfill": 0.218
+},
+{
+"file": "energystrand-multiple02-regular-bluepink-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.075,
+"x1": 0.865,
+"yfill": 0.302
+}
+]
+},
+{
+"id": "energywall01-01-regular-orange",
+"label": "Energy wall (orange)",
+"group": "Energy & arcane",
+"shape": "line",
+"clips": [
+{
+"file": "energywall01-01-regular-orange-5ft",
+"w": 400,
+"h": 400,
+"ft": 5,
+"x0": 0.105,
+"x1": 0.895,
+"yfill": 0.442
+},
+{
+"file": "energywall01-01-regular-orange-10ft",
+"w": 800,
+"h": 400,
+"ft": 10,
+"x0": 0.149,
+"x1": 0.848,
+"yfill": 0.492
+},
+{
+"file": "energywall01-01-regular-orange-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.081,
+"x1": 0.915,
+"yfill": 0.49
+},
+{
+"file": "energywall01-01-regular-orange-25ft",
+"w": 1400,
+"h": 400,
+"ft": 25,
+"x0": 0.074,
+"x1": 0.909,
+"yfill": 0.49
+}
+]
+},
+{
+"id": "energywall01-01-regular-orange-circle",
+"label": "Energy wall circle (orange)",
+"group": "Energy & arcane",
+"shape": "round",
+"clips": [
+{
+"file": "energywall01-01-regular-orange-circle",
+"w": 900,
+"h": 900,
+"fill": 0.951
+}
+]
+},
+{
+"id": "icosahedronroll-01-regular-blue",
+"label": "Icosahedron roll (blue)",
+"group": "Energy & arcane",
+"shape": "round",
+"clips": [
+{
+"file": "icosahedronroll-01-regular-blue",
+"w": 600,
+"h": 600,
+"fill": 0.837
+}
+]
+},
+{
+"id": "icosahedron-01-regular-blue",
+"label": "Icosahedron (blue)",
+"group": "Energy & arcane",
+"shape": "round",
+"clips": [
+{
+"file": "icosahedron-01-regular-blue",
+"w": 600,
+"h": 600,
+"fill": 0.837
+}
+]
+},
+{
+"id": "shieldeldritchwebbelow01-01-dark-purple",
+"label": "Shield eldritch web below (purple)",
+"group": "Energy & arcane",
+"shape": "round",
+"clips": [
+{
+"file": "shieldeldritchwebbelow01-01-dark-purple",
+"w": 400,
+"h": 400,
+"fill": 0.74
+}
+]
+},
+{
+"id": "soundwave01-01-regular-blue",
+"label": "Soundwave (blue)",
+"group": "Energy & arcane",
+"shape": "round",
+"clips": [
+{
+"file": "soundwave01-01-regular-blue",
+"w": 600,
+"h": 600,
+"fill": 0.933
+}
+]
+},
+{
+"id": "swirlingsparkles-01-regular-blue",
+"label": "Swirling sparkles (blue)",
+"group": "Energy & arcane",
+"shape": "round",
+"clips": [
+{
+"file": "swirlingsparkles-01-regular-blue",
+"w": 400,
+"h": 400,
+"fill": 0.745
+}
+]
+},
+{
+"id": "brazier-01-wall-orange",
+"label": "Brazier wall (orange)",
+"group": "Fire & lava",
+"shape": "line",
+"clips": [
+{
+"file": "brazier-01-wall-orange-5ft",
+"w": 200,
+"h": 200,
+"ft": 5,
+"x0": 0.0,
+"x1": 1.0,
+"yfill": 1.0
+},
+{
+"file": "brazier-01-wall-orange-10ft",
+"w": 400,
+"h": 200,
+"ft": 10,
+"x0": 0.0,
+"x1": 1.0,
+"yfill": 1.0
+}
+]
+},
+{
+"id": "bonfire-01-regular-orange",
+"label": "Bonfire (orange)",
+"group": "Fire & lava",
+"shape": "round",
+"clips": [
+{
+"file": "bonfire-01-regular-orange",
+"w": 400,
+"h": 400,
+"fill": 0.74
+}
+]
+},
+{
+"id": "eruption-01-regular-orange",
+"label": "Eruption (orange)",
+"group": "Fire & lava",
+"shape": "round",
+"clips": [
+{
+"file": "eruption-01-regular-orange",
+"w": 600,
+"h": 600,
+"fill": 0.837
+}
+]
+},
+{
+"id": "firejet-01-orange",
+"label": "Fire jet (orange)",
+"group": "Fire & lava",
+"shape": "line",
+"clips": [
+{
+"file": "firejet-01-orange-15ft",
+"w": 600,
+"h": 200,
+"ft": 15,
+"x0": 0.0,
+"x1": 0.933,
+"yfill": 0.61
+},
+{
+"file": "firejet-01-orange-30ft",
+"w": 1200,
+"h": 200,
+"ft": 30,
+"x0": 0.009,
+"x1": 0.965,
+"yfill": 0.73
+}
+]
+},
+{
+"id": "firering-01-circle-red",
+"label": "Fire ring circle (red)",
+"group": "Fire & lava",
+"shape": "round",
+"clips": [
+{
+"file": "firering-01-circle-red",
+"w": 900,
+"h": 900,
+"fill": 0.997
+}
+]
+},
+{
+"id": "flames03-01-regular-orange",
+"label": "Flames (orange)",
+"group": "Fire & lava",
+"shape": "line",
+"clips": [
+{
+"file": "flames03-01-regular-orange-5ft",
+"w": 300,
+"h": 300,
+"ft": 5,
+"x0": 0.13,
+"x1": 0.82,
+"yfill": 0.717
+},
+{
+"file": "flames03-01-regular-orange-10ft",
+"w": 400,
+"h": 300,
+"ft": 10,
+"x0": 0.09,
+"x1": 0.94,
+"yfill": 0.807
+}
+]
+},
+{
+"id": "flames-02-regular-orange",
+"label": "Flames (orange) 2",
+"group": "Fire & lava",
+"shape": "round",
+"clips": [
+{
+"file": "flames-02-regular-orange",
+"w": 400,
+"h": 400,
+"fill": 0.708
+}
+]
+},
+{
+"id": "groundcrackloop-01-regular-orange",
+"label": "Ground crack (orange)",
+"group": "Fire & lava",
+"shape": "round",
+"clips": [
+{
+"file": "groundcrackloop-01-regular-orange",
+"w": 600,
+"h": 600,
+"fill": 0.967
+}
+]
+},
+{
+"id": "scorchedearth-01-black",
+"label": "Scorched earth (black)",
+"group": "Fire & lava",
+"shape": "round",
+"clips": [
+{
+"file": "scorchedearth-01-black",
+"w": 800,
+"h": 800,
+"fill": 0.985
+}
+]
+},
+{
+"id": "shieldfirebelow01-01-regular-orange",
+"label": "Shield fire below (orange)",
+"group": "Fire & lava",
+"shape": "round",
+"clips": [
+{
+"file": "shieldfirebelow01-01-regular-orange",
+"w": 400,
+"h": 400,
+"fill": 0.782
+}
+]
+},
+{
+"id": "shieldmoltenearthbelow01-01-regular-orange",
+"label": "Shield molten earth below (orange)",
+"group": "Fire & lava",
+"shape": "round",
+"clips": [
+{
+"file": "shieldmoltenearthbelow01-01-regular-orange",
+"w": 400,
+"h": 400,
+"fill": 0.792
+}
+]
+},
+{
+"id": "fireflies-01-green-few01",
+"label": "Fireflies few (green)",
+"group": "Nature & creatures",
+"shape": "round",
+"clips": [
+{
+"file": "fireflies-01-green-few01",
+"w": 400,
+"h": 400,
+"fill": 0.622
+}
+]
+},
+{
+"id": "fireflies-01-green-many01",
+"label": "Fireflies many (green)",
+"group": "Nature & creatures",
+"shape": "round",
+"clips": [
+{
+"file": "fireflies-01-green-many01",
+"w": 400,
+"h": 400,
+"fill": 0.828
+}
+]
+},
+{
+"id": "firework01-01-regular-orangeyellow",
+"label": "Firework (orange yellow)",
+"group": "Other",
+"shape": "round",
+"clips": [
+{
+"file": "firework01-01-regular-orangeyellow",
+"w": 600,
+"h": 600,
+"fill": 0.948
+}
+]
+},
+{
+"id": "ambientfog001-001-loop-white",
+"label": "Ambient fog (white)",
+"group": "Smoke, fog & wind",
+"shape": "round",
+"clips": [
+{
+"file": "ambientfog001-001-loop-white",
+"w": 500,
+"h": 500,
+"fill": 0.886
+}
+]
+},
+{
+"id": "healingability-01-blue",
+"label": "Healing ability (blue)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "healingability-01-blue",
+"w": 400,
+"h": 400,
+"fill": 0.752
+}
+]
+},
+{
+"id": "healingability-01-green",
+"label": "Healing ability (green)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "healingability-01-green",
+"w": 400,
+"h": 400,
+"fill": 0.73
+}
+]
+},
+{
+"id": "healingability-01-purple",
+"label": "Healing ability (purple)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "healingability-01-purple",
+"w": 400,
+"h": 400,
+"fill": 0.712
+}
+]
+},
+{
+"id": "healingability-01-yellow",
+"label": "Healing ability (yellow)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "healingability-01-yellow",
+"w": 400,
+"h": 400,
+"fill": 0.75
+}
+]
+},
+{
+"id": "healingability-02-regular-greenorange",
+"label": "Healing ability (green orange)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "healingability-02-regular-greenorange",
+"w": 600,
+"h": 600,
+"fill": 0.942
+}
+]
+},
+{
+"id": "healingability-03-regular-bluegreen",
+"label": "Healing ability (blue green)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "healingability-03-regular-bluegreen",
+"w": 600,
+"h": 600,
+"fill": 0.73
+}
+]
+},
+{
+"id": "icespikesradialloop-01-regular-white",
+"label": "Ice spikes radial (white)",
+"group": "Water & ice",
+"shape": "round",
+"clips": [
+{
+"file": "icespikesradialloop-01-regular-white",
+"w": 1000,
+"h": 1000,
+"fill": 0.711
+}
+]
+},
+{
+"id": "shieldicebelow01-01-regular-blue",
+"label": "Shield ice below (blue)",
+"group": "Water & ice",
+"shape": "round",
+"clips": [
+{
+"file": "shieldicebelow01-01-regular-blue",
+"w": 400,
+"h": 400,
+"fill": 0.762
+}
+]
+},
+{
+"id": "snowflakeburst-01-regular-bluewhite",
+"label": "Snowflake burst (blue white)",
+"group": "Water & ice",
+"shape": "round",
+"clips": [
+{
+"file": "snowflakeburst-01-regular-bluewhite",
+"w": 600,
+"h": 600,
+"fill": 0.943
+}
+]
+},
+{
+"id": "sphereofannihilation-01-regular-purple",
+"label": "Sphere of annihilation (purple)",
+"group": "Energy & arcane",
+"shape": "round",
+"clips": [
+{
+"file": "sphereofannihilation-01-regular-purple",
+"w": 600,
+"h": 600,
+"fill": 0.892
+}
+]
+},
+{
+"id": "lavaspoutloop001-001-orangeyellow",
+"label": "Lava spout (orange yellow)",
+"group": "Fire & lava",
+"shape": "round",
+"clips": [
+{
+"file": "lavaspoutloop001-001-orangeyellow",
+"w": 600,
+"h": 600,
+"fill": 0.698
+}
+]
+},
+{
+"id": "electricarc01-01-regular-blue",
+"label": "Electric arc (blue)",
+"group": "Energy & arcane",
+"shape": "line",
+"clips": [
+{
+"file": "electricarc01-01-regular-blue",
+"w": 1600,
+"h": 500,
+"x0": 0.038,
+"x1": 0.955,
+"yfill": 0.498
+}
+]
+},
+{
+"id": "lightningball-01-regular-blue",
+"label": "Lightning ball (blue)",
+"group": "Energy & arcane",
+"shape": "round",
+"clips": [
+{
+"file": "lightningball-01-regular-blue",
+"w": 400,
+"h": 400,
+"fill": 0.75
+}
+]
+},
+{
+"id": "lightningorb01-01-bluepurple",
+"label": "Lightning orb (blue purple)",
+"group": "Energy & arcane",
+"shape": "round",
+"clips": [
+{
+"file": "lightningorb01-01-bluepurple",
+"w": 600,
+"h": 600,
+"fill": 0.81
+}
+]
+},
+{
+"id": "lightningstrike01-01-regular-blue",
+"label": "Lightning strike (blue)",
+"group": "Energy & arcane",
+"shape": "round",
+"clips": [
+{
+"file": "lightningstrike01-01-regular-blue",
+"w": 800,
+"h": 800,
+"fill": 0.549
+}
+]
+},
+{
+"id": "staticelectricity-01-regular-blue",
+"label": "Static electricity (blue)",
+"group": "Energy & arcane",
+"shape": "round",
+"clips": [
+{
+"file": "staticelectricity-01-regular-blue",
+"w": 400,
+"h": 400,
+"fill": 0.908
+}
+]
+},
+{
+"id": "staticelectricity-02-regular-blue",
+"label": "Static electricity (blue) 2",
+"group": "Energy & arcane",
+"shape": "round",
+"clips": [
+{
+"file": "staticelectricity-02-regular-blue",
+"w": 400,
+"h": 400,
+"fill": 0.91
+}
+]
+},
+{
+"id": "staticelectricity-03-regular-blue",
+"label": "Static electricity (blue) 3",
+"group": "Energy & arcane",
+"shape": "round",
+"clips": [
+{
+"file": "staticelectricity-03-regular-blue",
+"w": 400,
+"h": 400,
+"fill": 0.602
+}
+]
+},
+{
+"id": "bubbleloop001-001-blue-2x2",
+"label": "Bubble (blue)",
+"group": "Water & ice",
+"shape": "round",
+"clips": [
+{
+"file": "bubbleloop001-001-blue-2x2",
+"w": 400,
+"h": 400,
+"fill": 0.883
+}
+]
+},
+{
+"id": "bubbleloop002-001-blue-3x3",
+"label": "Bubble (blue) 2",
+"group": "Water & ice",
+"shape": "round",
+"clips": [
+{
+"file": "bubbleloop002-001-blue-3x3",
+"w": 600,
+"h": 600,
+"fill": 0.683
+}
+]
+},
+{
+"id": "liquidblob01-01-regular-blue",
+"label": "Liquid blob (blue)",
+"group": "Water & ice",
+"shape": "round",
+"clips": [
+{
+"file": "liquidblob01-01-regular-blue",
+"w": 400,
+"h": 400,
+"fill": 0.905
+}
+]
+},
+{
+"id": "watersplashconeloop-01-01-regular-blue",
+"label": "Water splash cone (blue)",
+"group": "Water & ice",
+"shape": "cone",
+"clips": [
+{
+"file": "watersplashconeloop-01-01-regular-blue",
+"w": 600,
+"h": 600,
+"x0": 0.05,
+"x1": 0.972,
+"yfill": 0.962
+}
+]
+},
+{
+"id": "watersplashloop-01-01-regular-blue",
+"label": "Water splash (blue)",
+"group": "Water & ice",
+"shape": "round",
+"clips": [
+{
+"file": "watersplashloop-01-01-regular-blue",
+"w": 600,
+"h": 600,
+"fill": 0.953
+}
+]
+},
+{
+"id": "abjurationcircleloop-02-regular-blue",
+"label": "Abjuration circle (blue)",
+"group": "Magic circles & runes",
+"shape": "round",
+"clips": [
+{
+"file": "abjurationcircleloop-02-regular-blue",
+"w": 800,
+"h": 800,
+"fill": 0.968
+}
+]
+},
+{
+"id": "conjurationcircleloop-02-regular-yellow",
+"label": "Conjuration circle (yellow)",
+"group": "Magic circles & runes",
+"shape": "round",
+"clips": [
+{
+"file": "conjurationcircleloop-02-regular-yellow",
+"w": 800,
+"h": 800,
+"fill": 0.978
+}
+]
+},
+{
+"id": "divinationcircleloop-02-regular-blue",
+"label": "Divination circle (blue)",
+"group": "Magic circles & runes",
+"shape": "round",
+"clips": [
+{
+"file": "divinationcircleloop-02-regular-blue",
+"w": 800,
+"h": 800,
+"fill": 0.99
+}
+]
+},
+{
+"id": "enchantmentcircleloop-02-regular-pink",
+"label": "Enchantment circle (pink)",
+"group": "Magic circles & runes",
+"shape": "round",
+"clips": [
+{
+"file": "enchantmentcircleloop-02-regular-pink",
+"w": 800,
+"h": 800,
+"fill": 0.995
+}
+]
+},
+{
+"id": "evocationcircleloop-02-regular-red",
+"label": "Evocation circle (red)",
+"group": "Magic circles & runes",
+"shape": "round",
+"clips": [
+{
+"file": "evocationcircleloop-02-regular-red",
+"w": 800,
+"h": 800,
+"fill": 0.99
+}
+]
+},
+{
+"id": "illusioncircleloop-02-regular-purple",
+"label": "Illusion circle (purple)",
+"group": "Magic circles & runes",
+"shape": "round",
+"clips": [
+{
+"file": "illusioncircleloop-02-regular-purple",
+"w": 800,
+"h": 800,
+"fill": 0.988
+}
+]
+},
+{
+"id": "necromancycircleloop-02-regular-green",
+"label": "Necromancy circle (green)",
+"group": "Magic circles & runes",
+"shape": "round",
+"clips": [
+{
+"file": "necromancycircleloop-02-regular-green",
+"w": 800,
+"h": 800,
+"fill": 0.998
+}
+]
+},
+{
+"id": "abjurationruneloop-01-regular-blue",
+"label": "Abjuration rune (blue)",
+"group": "Magic circles & runes",
+"shape": "round",
+"clips": [
+{
+"file": "abjurationruneloop-01-regular-blue",
+"w": 400,
+"h": 400,
+"fill": 0.835
+}
+]
+},
+{
+"id": "conjurationruneloop-01-regular-yellow",
+"label": "Conjuration rune (yellow)",
+"group": "Magic circles & runes",
+"shape": "round",
+"clips": [
+{
+"file": "conjurationruneloop-01-regular-yellow",
+"w": 400,
+"h": 400,
+"fill": 0.73
+}
+]
+},
+{
+"id": "divinationruneloop-01-regular-blue",
+"label": "Divination rune (blue)",
+"group": "Magic circles & runes",
+"shape": "round",
+"clips": [
+{
+"file": "divinationruneloop-01-regular-blue",
+"w": 400,
+"h": 400,
+"fill": 0.74
+}
+]
+},
+{
+"id": "enchantmentruneloop-01-regular-pink",
+"label": "Enchantment rune (pink)",
+"group": "Magic circles & runes",
+"shape": "round",
+"clips": [
+{
+"file": "enchantmentruneloop-01-regular-pink",
+"w": 400,
+"h": 400,
+"fill": 0.792
+}
+]
+},
+{
+"id": "evocationruneloop-01-regular-red",
+"label": "Evocation rune (red)",
+"group": "Magic circles & runes",
+"shape": "round",
+"clips": [
+{
+"file": "evocationruneloop-01-regular-red",
+"w": 400,
+"h": 400,
+"fill": 0.878
+}
+]
+},
+{
+"id": "illusionruneloop-01-regular-purple",
+"label": "Illusion rune (purple)",
+"group": "Magic circles & runes",
+"shape": "round",
+"clips": [
+{
+"file": "illusionruneloop-01-regular-purple",
+"w": 400,
+"h": 400,
+"fill": 0.815
+}
+]
+},
+{
+"id": "necromancyruneloop-01-regular-green",
+"label": "Necromancy rune (green)",
+"group": "Magic circles & runes",
+"shape": "round",
+"clips": [
+{
+"file": "necromancyruneloop-01-regular-green",
+"w": 400,
+"h": 400,
+"fill": 0.718
+}
+]
+},
+{
+"id": "transmutationruneloop-01-regular-yellow",
+"label": "Transmutation rune (yellow)",
+"group": "Magic circles & runes",
+"shape": "round",
+"clips": [
+{
+"file": "transmutationruneloop-01-regular-yellow",
+"w": 400,
+"h": 400,
+"fill": 0.708
+}
+]
+},
+{
+"id": "transmutationcircleloop-02-regular-yellow",
+"label": "Transmutation circle (yellow)",
+"group": "Magic circles & runes",
+"shape": "round",
+"clips": [
+{
+"file": "transmutationcircleloop-02-regular-yellow",
+"w": 800,
+"h": 800,
+"fill": 0.99
+}
+]
+},
+{
+"id": "groupvinenatureloop01-01-regular-green",
+"label": "Group vine nature (green)",
+"group": "Nature & creatures",
+"shape": "round",
+"clips": [
+{
+"file": "groupvinenatureloop01-01-regular-green",
+"w": 300,
+"h": 300,
+"fill": 0.693
+}
+]
+},
+{
+"id": "groupvinenatureloop02-01-regular-green",
+"label": "Group vine nature (green) 2",
+"group": "Nature & creatures",
+"shape": "round",
+"clips": [
+{
+"file": "groupvinenatureloop02-01-regular-green",
+"w": 300,
+"h": 300,
+"fill": 0.657
+}
+]
+},
+{
+"id": "groupvinenatureloop03-01-regular-green",
+"label": "Group vine nature (green) 3",
+"group": "Nature & creatures",
+"shape": "round",
+"clips": [
+{
+"file": "groupvinenatureloop03-01-regular-green",
+"w": 300,
+"h": 300,
+"fill": 0.817
+}
+]
+},
+{
+"id": "plantgrowthring02-01-regular-greenred",
+"label": "Plant growth ring (green red)",
+"group": "Nature & creatures",
+"shape": "round",
+"clips": [
+{
+"file": "plantgrowthring02-01-regular-greenred",
+"w": 500,
+"h": 500,
+"fill": 0.98
+}
+]
+},
+{
+"id": "plantgrowthringloop03-01-regular-greenyellow",
+"label": "Plant growth ring (green yellow)",
+"group": "Nature & creatures",
+"shape": "round",
+"clips": [
+{
+"file": "plantgrowthringloop03-01-regular-greenyellow",
+"w": 500,
+"h": 500,
+"fill": 0.964
+}
+]
+},
+{
+"id": "plantgrowthroundloop03-01-regular-greenyellow",
+"label": "Plant growth round (green yellow)",
+"group": "Nature & creatures",
+"shape": "round",
+"clips": [
+{
+"file": "plantgrowthroundloop03-01-regular-greenyellow",
+"w": 500,
+"h": 500,
+"fill": 0.97
+}
+]
+},
+{
+"id": "plantgrowthsquareloop03-01-regular-greenyellow",
+"label": "Plant growth square (green yellow)",
+"group": "Nature & creatures",
+"shape": "round",
+"clips": [
+{
+"file": "plantgrowthsquareloop03-01-regular-greenyellow",
+"w": 500,
+"h": 500,
+"fill": 0.89
+}
+]
+},
+{
+"id": "swirlingleaves01-01-regular-greenorange",
+"label": "Swirling leaves (green orange)",
+"group": "Nature & creatures",
+"shape": "line",
+"clips": [
+{
+"file": "swirlingleaves01-01-regular-greenorange-5ft",
+"w": 600,
+"h": 400,
+"ft": 5,
+"x0": 0.383,
+"x1": 0.942,
+"yfill": 0.725
+},
+{
+"file": "swirlingleaves01-01-regular-greenorange-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.237,
+"x1": 0.965,
+"yfill": 0.685
+},
+{
+"file": "swirlingleaves01-01-regular-greenorange-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.162,
+"x1": 0.982,
+"yfill": 0.778
+},
+{
+"file": "swirlingleaves01-01-regular-greenorange-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.095,
+"x1": 0.995,
+"yfill": 0.682
+}
+]
+},
+{
+"id": "swirlingleavesloop01-01-regular-green",
+"label": "Swirling leaves (green)",
+"group": "Nature & creatures",
+"shape": "round",
+"clips": [
+{
+"file": "swirlingleavesloop01-01-regular-green",
+"w": 400,
+"h": 400,
+"fill": 0.75
+}
+]
+},
+{
+"id": "swirlingleavesloop02-01-regular-green",
+"label": "Swirling leaves (green) 2",
+"group": "Nature & creatures",
+"shape": "round",
+"clips": [
+{
+"file": "swirlingleavesloop02-01-regular-green",
+"w": 400,
+"h": 400,
+"fill": 0.965
+}
+]
+},
+{
+"id": "vinenatureloop01-01-regular-green",
+"label": "Vine nature (green)",
+"group": "Nature & creatures",
+"shape": "round",
+"clips": [
+{
+"file": "vinenatureloop01-01-regular-green",
+"w": 300,
+"h": 300,
+"fill": 0.723
+}
+]
+},
+{
+"id": "vinenatureloop02-01-regular-green",
+"label": "Vine nature (green) 2",
+"group": "Nature & creatures",
+"shape": "round",
+"clips": [
+{
+"file": "vinenatureloop02-01-regular-green",
+"w": 300,
+"h": 300,
+"fill": 0.633
+}
+]
+},
+{
+"id": "vinenatureloop03-01-regular-green",
+"label": "Vine nature (green) 3",
+"group": "Nature & creatures",
+"shape": "round",
+"clips": [
+{
+"file": "vinenatureloop03-01-regular-green",
+"w": 300,
+"h": 300,
+"fill": 0.63
+}
+]
+},
+{
+"id": "ontoken-buff001-001-bluepurple",
+"label": "Buff (blue purple)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "ontoken-buff001-001-bluepurple",
+"w": 400,
+"h": 400,
+"fill": 0.935
+}
+]
+},
+{
+"id": "ontoken-buff001-001-blue",
+"label": "Buff (blue)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "ontoken-buff001-001-blue",
+"w": 400,
+"h": 400,
+"fill": 0.93
+}
+]
+},
+{
+"id": "ontoken-buff001-001-greenyellow",
+"label": "Buff (green yellow)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "ontoken-buff001-001-greenyellow",
+"w": 400,
+"h": 400,
+"fill": 0.935
+}
+]
+},
+{
+"id": "ontoken-buff001-001-orangeyellow",
+"label": "Buff (orange yellow)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "ontoken-buff001-001-orangeyellow",
+"w": 400,
+"h": 400,
+"fill": 0.935
+}
+]
+},
+{
+"id": "particlesswirl01-01-regular-greenyellow",
+"label": "Particles swirl (green yellow)",
+"group": "Energy & arcane",
+"shape": "round",
+"clips": [
+{
+"file": "particlesswirl01-01-regular-greenyellow",
+"w": 400,
+"h": 400,
+"fill": 0.852
+}
+]
+},
+{
+"id": "particlesswirl02-01-regular-greenyellow",
+"label": "Particles swirl (green yellow) 2",
+"group": "Energy & arcane",
+"shape": "round",
+"clips": [
+{
+"file": "particlesswirl02-01-regular-greenyellow",
+"w": 400,
+"h": 400,
+"fill": 0.865
+}
+]
+},
+{
+"id": "portal-bright-yellow-h",
+"label": "Portal (yellow)",
+"group": "Energy & arcane",
+"shape": "round",
+"clips": [
+{
+"file": "portal-bright-yellow-h",
+"w": 400,
+"h": 400,
+"fill": 0.822
+}
+]
+},
+{
+"id": "rangedprojectile01-01-dark-orange",
+"label": "Projectile (orange)",
+"group": "Energy & arcane",
+"shape": "line",
+"clips": [
+{
+"file": "rangedprojectile01-01-dark-orange-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.19,
+"x1": 0.813,
+"yfill": 0.685
+},
+{
+"file": "rangedprojectile01-01-dark-orange-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.119,
+"x1": 0.919,
+"yfill": 0.688
+},
+{
+"file": "rangedprojectile01-01-dark-orange-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.069,
+"x1": 0.942,
+"yfill": 0.695
+}
+]
+},
+{
+"id": "beam001-01-regular-orange",
+"label": "Beam (orange)",
+"group": "Energy & arcane",
+"shape": "line",
+"clips": [
+{
+"file": "beam001-01-regular-orange-5ft",
+"w": 600,
+"h": 400,
+"ft": 5,
+"x0": 0.125,
+"x1": 0.923,
+"yfill": 0.752
+},
+{
+"file": "beam001-01-regular-orange-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.09,
+"x1": 0.95,
+"yfill": 0.75
+},
+{
+"file": "beam001-01-regular-orange-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.056,
+"x1": 0.969,
+"yfill": 0.742
+},
+{
+"file": "beam001-01-regular-orange-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.033,
+"x1": 0.982,
+"yfill": 0.737
+}
+]
+},
+{
+"id": "beam002-01-regular-orange",
+"label": "Beam (orange) 2",
+"group": "Energy & arcane",
+"shape": "line",
+"clips": [
+{
+"file": "beam002-01-regular-orange-5ft",
+"w": 600,
+"h": 400,
+"ft": 5,
+"x0": 0.125,
+"x1": 0.923,
+"yfill": 0.755
+},
+{
+"file": "beam002-01-regular-orange-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.09,
+"x1": 0.95,
+"yfill": 0.748
+},
+{
+"file": "beam002-01-regular-orange-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.056,
+"x1": 0.969,
+"yfill": 0.745
+},
+{
+"file": "beam002-01-regular-orange-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.033,
+"x1": 0.982,
+"yfill": 0.74
+}
+]
+},
+{
+"id": "projectilecard01-01-regular-blue",
+"label": "Projectile card (blue)",
+"group": "Energy & arcane",
+"shape": "line",
+"clips": [
+{
+"file": "projectilecard01-01-regular-blue-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.171,
+"x1": 0.88,
+"yfill": 0.528
+},
+{
+"file": "projectilecard01-01-regular-blue-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.107,
+"x1": 0.917,
+"yfill": 0.512
+},
+{
+"file": "projectilecard01-01-regular-blue-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.062,
+"x1": 0.952,
+"yfill": 0.52
+}
+]
+},
+{
+"id": "rangedhelix001-01-blue",
+"label": "Helix (blue)",
+"group": "Energy & arcane",
+"shape": "line",
+"clips": [
+{
+"file": "rangedhelix001-01-blue-5ft",
+"w": 600,
+"h": 400,
+"ft": 5,
+"x0": 0.063,
+"x1": 0.922,
+"yfill": 0.8
+},
+{
+"file": "rangedhelix001-01-blue-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.038,
+"x1": 0.945,
+"yfill": 0.775
+},
+{
+"file": "rangedhelix001-01-blue-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.024,
+"x1": 0.971,
+"yfill": 0.802
+},
+{
+"file": "rangedhelix001-01-blue-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.014,
+"x1": 0.981,
+"yfill": 0.77
+}
+]
+},
+{
+"id": "rangedmissile001-01-blue",
+"label": "Missile (blue)",
+"group": "Energy & arcane",
+"shape": "line",
+"clips": [
+{
+"file": "rangedmissile001-01-blue-5ft",
+"w": 600,
+"h": 400,
+"ft": 5,
+"x0": 0.282,
+"x1": 0.877,
+"yfill": 0.828
+},
+{
+"file": "rangedmissile001-01-blue-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.169,
+"x1": 0.976,
+"yfill": 0.852
+},
+{
+"file": "rangedmissile001-01-blue-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.106,
+"x1": 0.968,
+"yfill": 0.78
+},
+{
+"file": "rangedmissile001-01-blue-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.06,
+"x1": 0.974,
+"yfill": 0.842
+}
+]
+},
+{
+"id": "overchargedsphere01-01-dark-purple",
+"label": "Overcharged sphere (purple)",
+"group": "Energy & arcane",
+"shape": "line",
+"clips": [
+{
+"file": "overchargedsphere01-01-dark-purple-5ft",
+"w": 600,
+"h": 400,
+"ft": 5,
+"x0": 0.208,
+"x1": 0.707,
+"yfill": 0.252
+},
+{
+"file": "overchargedsphere01-01-dark-purple-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.119,
+"x1": 0.823,
+"yfill": 0.318
+},
+{
+"file": "overchargedsphere01-01-dark-purple-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.074,
+"x1": 0.871,
+"yfill": 0.423
+},
+{
+"file": "overchargedsphere01-01-dark-purple-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.043,
+"x1": 0.855,
+"yfill": 0.547
+}
+]
+},
+{
+"id": "projectileiceshard01-01-regular-blue",
+"label": "Projectile ice shard (blue)",
+"group": "Energy & arcane",
+"shape": "line",
+"clips": [
+{
+"file": "projectileiceshard01-01-regular-blue-5ft",
+"w": 600,
+"h": 400,
+"ft": 5,
+"x0": 0.3,
+"x1": 0.928,
+"yfill": 0.765
+},
+{
+"file": "projectileiceshard01-01-regular-blue-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.206,
+"x1": 0.967,
+"yfill": 0.758
+},
+{
+"file": "projectileiceshard01-01-regular-blue-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.129,
+"x1": 0.978,
+"yfill": 0.73
+},
+{
+"file": "projectileiceshard01-01-regular-blue-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.074,
+"x1": 0.987,
+"yfill": 0.748
+}
+]
+},
+{
+"id": "fumes-02-steam-white",
+"label": "Fumes steam (white)",
+"group": "Smoke, fog & wind",
+"shape": "round",
+"clips": [
+{
+"file": "fumes-02-steam-white",
+"w": 400,
+"h": 400,
+"fill": 0.86
+}
+]
+},
+{
+"id": "smokeline-01-regular-lightblue",
+"label": "Smoke line (light blue)",
+"group": "Smoke, fog & wind",
+"shape": "line",
+"clips": [
+{
+"file": "smokeline-01-regular-lightblue-5ft",
+"w": 400,
+"h": 400,
+"ft": 5,
+"x0": 0.148,
+"x1": 0.885,
+"yfill": 0.395
+},
+{
+"file": "smokeline-01-regular-lightblue-10ft",
+"w": 800,
+"h": 400,
+"ft": 10,
+"x0": 0.146,
+"x1": 0.831,
+"yfill": 0.412
+},
+{
+"file": "smokeline-01-regular-lightblue-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.134,
+"x1": 0.865,
+"yfill": 0.432
+},
+{
+"file": "smokeline-01-regular-lightblue-25ft",
+"w": 1400,
+"h": 400,
+"ft": 25,
+"x0": 0.091,
+"x1": 0.915,
+"yfill": 0.455
+}
+]
+},
+{
+"id": "smokeplumesloop01-01-regular-grey",
+"label": "Smoke plumes (grey)",
+"group": "Smoke, fog & wind",
+"shape": "round",
+"clips": [
+{
+"file": "smokeplumesloop01-01-regular-grey",
+"w": 400,
+"h": 400,
+"fill": 0.452
+}
+]
+},
+{
+"id": "aura003-inward-loop-001-blue",
+"label": "Aura inward (blue)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "aura003-inward-loop-001-blue",
+"w": 1400,
+"h": 1400,
+"fill": 0.872
+}
+]
+},
+{
+"id": "aura003-outward-loop-001-blue",
+"label": "Aura outward (blue)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "aura003-outward-loop-001-blue",
+"w": 1400,
+"h": 1400,
+"fill": 0.769
+}
+]
+},
+{
+"id": "aura004-outward-loop-001-refraction",
+"label": "Aura outward (refraction)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "aura004-outward-loop-001-refraction",
+"w": 1400,
+"h": 1400,
+"fill": 0.923
+}
+]
+},
+{
+"id": "auraloop01-01-regular-bluepurple",
+"label": "Aura (blue purple)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "auraloop01-01-regular-bluepurple",
+"w": 900,
+"h": 900,
+"fill": 0.803
+}
+]
+},
+{
+"id": "auraloop02-01-regular-bluepink",
+"label": "Aura (blue pink)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "auraloop02-01-regular-bluepink",
+"w": 900,
+"h": 900,
+"fill": 0.796
+}
+]
+},
+{
+"id": "aurathemedinwardloopcold01-01-regular-blue",
+"label": "Aura themed inward cold (blue)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "aurathemedinwardloopcold01-01-regular-blue",
+"w": 700,
+"h": 700,
+"fill": 0.79
+}
+]
+},
+{
+"id": "aurathemedinwardloopmetal01-01-regular-grey",
+"label": "Aura themed inward metal (grey)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "aurathemedinwardloopmetal01-01-regular-grey",
+"w": 700,
+"h": 700,
+"fill": 0.784
+}
+]
+},
+{
+"id": "aurathemedinwardloopnature01-01-regular-green",
+"label": "Aura themed inward nature (green)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "aurathemedinwardloopnature01-01-regular-green",
+"w": 700,
+"h": 700,
+"fill": 0.75
+}
+]
+},
+{
+"id": "aurathemedinwardloopwood01-01-regular-green",
+"label": "Aura themed inward wood (green)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "aurathemedinwardloopwood01-01-regular-green",
+"w": 700,
+"h": 700,
+"fill": 0.79
+}
+]
+},
+{
+"id": "outpulse-01-regular-bluewhite",
+"label": "Out pulse (blue white)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "outpulse-01-regular-bluewhite",
+"w": 600,
+"h": 600,
+"fill": 0.965
+}
+]
+},
+{
+"id": "outpulse-02-regular-bluewhite",
+"label": "Out pulse (blue white) 2",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "outpulse-02-regular-bluewhite",
+"w": 600,
+"h": 600,
+"fill": 0.962
+}
+]
+},
+{
+"id": "radarloop-001-001-greenpurple",
+"label": "Radar (green purple)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "radarloop-001-001-greenpurple-15ft",
+"w": 800,
+"h": 800,
+"ft": 15,
+"fill": 0.87
+},
+{
+"file": "radarloop-001-001-greenpurple-30ft",
+"w": 1400,
+"h": 1400,
+"ft": 30,
+"fill": 0.963
+}
+]
+},
+{
+"id": "templatepoisoncircle-01-dark-green",
+"label": "Poison circle (green)",
+"group": "Templates",
+"shape": "round",
+"clips": [
+{
+"file": "templatepoisoncircle-01-dark-green",
+"w": 800,
+"h": 800,
+"fill": 0.965
+}
+]
+},
+{
+"id": "templaterunescircle-01-regular-orange",
+"label": "Runes circle (orange)",
+"group": "Templates",
+"shape": "round",
+"clips": [
+{
+"file": "templaterunescircle-01-regular-orange",
+"w": 800,
+"h": 800,
+"fill": 0.964
+}
+]
+},
+{
+"id": "templateshieldcircle-01-regular-green",
+"label": "Shield circle (green)",
+"group": "Templates",
+"shape": "round",
+"clips": [
+{
+"file": "templateshieldcircle-01-regular-green",
+"w": 800,
+"h": 800,
+"fill": 0.968
+}
+]
+},
+{
+"id": "templateshieldcrackedcircle-01-regular-purple",
+"label": "Shield cracked circle (purple)",
+"group": "Templates",
+"shape": "round",
+"clips": [
+{
+"file": "templateshieldcrackedcircle-01-regular-purple",
+"w": 800,
+"h": 800,
+"fill": 0.97
+}
+]
+},
+{
+"id": "templatesnowflakecircle-01-regular-blue",
+"label": "Snowflake circle (blue)",
+"group": "Water & ice",
+"shape": "round",
+"clips": [
+{
+"file": "templatesnowflakecircle-01-regular-blue",
+"w": 800,
+"h": 800,
+"fill": 0.962
+}
+]
+},
+{
+"id": "vortex-01-regular-blue",
+"label": "Vortex (blue)",
+"group": "Energy & arcane",
+"shape": "round",
+"clips": [
+{
+"file": "vortex-01-regular-blue",
+"w": 600,
+"h": 600,
+"fill": 0.835
+}
+]
+},
+{
+"id": "whirl-01-regular-blue",
+"label": "Whirl (blue)",
+"group": "Energy & arcane",
+"shape": "round",
+"clips": [
+{
+"file": "whirl-01-regular-blue",
+"w": 600,
+"h": 600,
+"fill": 0.96
+}
+]
+},
+{
+"id": "templatecone5e001-001-purplered",
+"label": "Cone template (purple red)",
+"group": "Templates",
+"shape": "cone",
+"clips": [
+{
+"file": "templatecone5e001-001-purplered",
+"w": 800,
+"h": 800,
+"ft": 30,
+"x0": 0.126,
+"x1": 0.979,
+"yfill": 0.635
+}
+]
+},
+{
+"id": "breathweapon02-fire02-regular-orange-cone",
+"label": "Breath weapon fire cone (orange)",
+"group": "Fire & lava",
+"shape": "cone",
+"clips": [
+{
+"file": "breathweapon02-fire02-regular-orange-cone",
+"w": 800,
+"h": 800,
+"x0": 0.059,
+"x1": 0.961,
+"yfill": 0.781
+}
+]
+},
+{
+"id": "piercing-generic01-01-regular-orange",
+"label": "Piercing generic (orange)",
+"group": "Templates",
+"shape": "line",
+"clips": [
+{
+"file": "piercing-generic01-01-regular-orange",
+"w": 1000,
+"h": 400,
+"x0": 0.296,
+"x1": 0.806,
+"yfill": 0.26
+}
+]
+},
+{
+"id": "templatelineice01-01-regular-blue",
+"label": "Ice line (blue)",
+"group": "Water & ice",
+"shape": "line",
+"clips": [
+{
+"file": "templatelineice01-01-regular-blue-15ft",
+"w": 1000,
+"h": 400,
+"ft": 15,
+"x0": 0.251,
+"x1": 0.988,
+"yfill": 1.0
+},
+{
+"file": "templatelineice01-01-regular-blue-30ft",
+"w": 1600,
+"h": 400,
+"ft": 30,
+"x0": 0.154,
+"x1": 1.0,
+"yfill": 1.0
+},
+{
+"file": "templatelineice01-01-regular-blue-60ft",
+"w": 2800,
+"h": 400,
+"ft": 60,
+"x0": 0.075,
+"x1": 0.985,
+"yfill": 1.0
+}
+]
+},
+{
+"id": "templatepoisonsquare-01-dark-green",
+"label": "Poison square (green)",
+"group": "Templates",
+"shape": "round",
+"clips": [
+{
+"file": "templatepoisonsquare-01-dark-green",
+"w": 600,
+"h": 600,
+"fill": 0.975
+}
+]
+},
+{
+"id": "templaterunessquare-01-regular-orange",
+"label": "Runes square (orange)",
+"group": "Templates",
+"shape": "round",
+"clips": [
+{
+"file": "templaterunessquare-01-regular-orange",
+"w": 600,
+"h": 600,
+"fill": 0.968
+}
+]
+},
+{
+"id": "templateshieldcrackedsquare-01-regular-purple",
+"label": "Shield cracked square (purple)",
+"group": "Templates",
+"shape": "round",
+"clips": [
+{
+"file": "templateshieldcrackedsquare-01-regular-purple",
+"w": 600,
+"h": 600,
+"fill": 0.978
+}
+]
+},
+{
+"id": "templateshieldsquare-01-regular-green",
+"label": "Shield square (green)",
+"group": "Templates",
+"shape": "round",
+"clips": [
+{
+"file": "templateshieldsquare-01-regular-green",
+"w": 600,
+"h": 600,
+"fill": 0.968
+}
+]
+},
+{
+"id": "templatesnowflakesquare-01-regular-blue",
+"label": "Snowflake square (blue)",
+"group": "Water & ice",
+"shape": "round",
+"clips": [
+{
+"file": "templatesnowflakesquare-01-regular-blue",
+"w": 600,
+"h": 600,
+"fill": 0.965
+}
+]
+},
+{
+"id": "tokenbordercirclespin-01-regular-blue",
+"label": "Token border circle spin (blue)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "tokenbordercirclespin-01-regular-blue",
+"w": 400,
+"h": 400,
+"fill": 0.605
+}
+]
+},
+{
+"id": "tokenbordercircle-01-regular-blue",
+"label": "Token border circle (blue)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "tokenbordercircle-01-regular-blue",
+"w": 400,
+"h": 400,
+"fill": 0.628
+}
+]
+},
+{
+"id": "tokenstageround01-01-regular-blue",
+"label": "Token stage round (blue)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "tokenstageround01-01-regular-blue",
+"w": 400,
+"h": 400,
+"fill": 0.872
+}
+]
+},
+{
+"id": "tokenstageround02-01-regular-blue",
+"label": "Token stage round (blue) 2",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "tokenstageround02-01-regular-blue",
+"w": 400,
+"h": 400,
+"fill": 0.87
+}
+]
+},
+{
+"id": "template-circle-ballbearings-001-001-grey-2x2",
+"label": "Ball bearings (grey)",
+"group": "Other",
+"shape": "round",
+"clips": [
+{
+"file": "template-circle-ballbearings-001-001-grey-2x2",
+"w": 600,
+"h": 600,
+"fill": 0.963
+}
+]
+},
+{
+"id": "caltrops01-01-regular-grey",
+"label": "Caltrops (grey)",
+"group": "Other",
+"shape": "round",
+"clips": [
+{
+"file": "caltrops01-01-regular-grey",
+"w": 400,
+"h": 400,
+"fill": 0.958
+}
+]
+},
+{
+"id": "rollingboulderrockloop01-01-regular-brown",
+"label": "Rolling boulder rock (brown)",
+"group": "Other",
+"shape": "round",
+"clips": [
+{
+"file": "rollingboulderrockloop01-01-regular-brown",
+"w": 600,
+"h": 600,
+"fill": 0.997
+}
+]
+},
+{
+"id": "twinklingstars-04",
+"label": "Twinkling stars",
+"group": "Other",
+"shape": "round",
+"clips": [
+{
+"file": "twinklingstars-04",
+"w": 100,
+"h": 100,
+"fill": 0.84
+}
+]
+},
+{
+"id": "twinklingstars-04-orange",
+"label": "Twinkling stars (orange)",
+"group": "Other",
+"shape": "round",
+"clips": [
+{
+"file": "twinklingstars-04-orange",
+"w": 100,
+"h": 100,
+"fill": 0.86
+}
+]
+},
+{
+"id": "windlines01-01-regular-white",
+"label": "Wind lines (white)",
+"group": "Smoke, fog & wind",
+"shape": "round",
+"clips": [
+{
+"file": "windlines01-01-regular-white",
+"w": 500,
+"h": 500,
+"fill": 0.886
+}
+]
+},
+{
+"id": "windlines01-02-regular-white",
+"label": "Wind lines (white) 2",
+"group": "Smoke, fog & wind",
+"shape": "round",
+"clips": [
+{
+"file": "windlines01-02-regular-white",
+"w": 500,
+"h": 500,
+"fill": 0.94
+}
+]
+},
+{
+"id": "windlinesleaves01-01-regular-green",
+"label": "Wind lines leaves (green)",
+"group": "Smoke, fog & wind",
+"shape": "round",
+"clips": [
+{
+"file": "windlinesleaves01-01-regular-green",
+"w": 500,
+"h": 500,
+"fill": 0.882
+}
+]
+},
+{
+"id": "windlinesleaves01-02-regular-green",
+"label": "Wind lines leaves (green) 2",
+"group": "Smoke, fog & wind",
+"shape": "round",
+"clips": [
+{
+"file": "windlinesleaves01-02-regular-green",
+"w": 500,
+"h": 500,
+"fill": 0.888
+}
+]
+},
+{
+"id": "zoningcircle01in-01-regular-bluegreen",
+"label": "Zoning circle in (blue green)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "zoningcircle01in-01-regular-bluegreen",
+"w": 600,
+"h": 600,
+"fill": 0.86
+}
+]
+},
+{
+"id": "zoningcircle01out-01-regular-bluegreen",
+"label": "Zoning circle out (blue green)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "zoningcircle01out-01-regular-bluegreen",
+"w": 600,
+"h": 600,
+"fill": 0.858
+}
+]
+},
+{
+"id": "zoningcone01out-01-regular-bluegreen",
+"label": "Zoning cone out (blue green)",
+"group": "Auras & markers",
+"shape": "cone",
+"clips": [
+{
+"file": "zoningcone01out-01-regular-bluegreen",
+"w": 600,
+"h": 600,
+"x0": 0.205,
+"x1": 0.928,
+"yfill": 0.827
+}
+]
+},
+{
+"id": "zoningindicator01out-01-regular-bluegreen",
+"label": "Zoning indicator out (blue green)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "zoningindicator01out-01-regular-bluegreen",
+"w": 600,
+"h": 600,
+"fill": 0.822
+}
+]
+},
+{
+"id": "zoningsquare01out-01-regular-bluegreen",
+"label": "Zoning square out (blue green)",
+"group": "Auras & markers",
+"shape": "round",
+"clips": [
+{
+"file": "zoningsquare01out-01-regular-bluegreen",
+"w": 600,
+"h": 600,
+"fill": 0.857
+}
+]
+}
+]

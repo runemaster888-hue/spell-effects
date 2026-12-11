@@ -42,13 +42,20 @@ function placement(parent: Item, data: SpellData, clip: ArtClip, dpi: number): P
   };
 }
 
+/** The art clip a spell shape uses (sized clips are picked by the drawn length) */
+export function clipFor(parent: Item, data: SpellData, dpi: number): ArtClip | undefined {
+  const area = areaOf(parent);
+  const along = data.shape === "cone" || data.shape === "line" ? area.x * (parent.scale.x || 1) : area.x * (parent.scale.x || 1) / 2;
+  return artClip(data.art, data.shape, (along / dpi) * 5);
+}
+
 export function artUrl(clip: ArtClip) {
   return asset(`art/${clip.file}.webm`);
 }
 
 /** The art video for a spell shape, or undefined when its art has no clip for this shape */
 export function buildSpellArt(parent: Item, data: SpellData, dpi: number, attach = true): Image | undefined {
-  const clip = artClip(data.art, data.shape);
+  const clip = clipFor(parent, data, dpi);
   if (!clip) return undefined;
   const p = placement(parent, data, clip, dpi);
   const builder = buildImage(
@@ -76,8 +83,11 @@ export function buildSpellArt(parent: Item, data: SpellData, dpi: number, attach
 
 /** Re-fit an existing art image to its shape (same clip) */
 export function applySpellToArt(image: Image, parent: Item, data: SpellData, dpi: number) {
-  const clip = artClip(data.art, data.shape);
+  const clip = clipFor(parent, data, dpi);
   if (!clip) return;
+  if (!image.image.url.endsWith(`/${clip.file}.webm`)) {
+    image.image = { width: clip.w, height: clip.h, mime: "video/webm", url: artUrl(clip) };
+  }
   const p = placement(parent, data, clip, dpi);
   image.position = parent.position;
   image.rotation = parent.rotation;

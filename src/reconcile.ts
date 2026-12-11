@@ -1,8 +1,7 @@
 import OBR, { isEffect, isImage, type Item } from "@owlbear-rodeo/sdk";
 import { EFFECT_KEY, type SpellData, SPELL_KEY } from "./constants";
 import { applySpellToEffect, areaOf, buildSpellEffect } from "./geometry";
-import { artClip } from "./art";
-import { applySpellToArt, buildSpellArt } from "./artItem";
+import { applySpellToArt, buildSpellArt, clipFor } from "./artItem";
 
 /**
  * Every player runs this. It watches the shared scene for spell shapes and keeps
@@ -19,8 +18,9 @@ interface Tracked {
 }
 
 /** Animated art when the spell's art has a clip for its shape, else the drawn effect */
-function kindOf(data: SpellData) {
-  return artClip(data.art, data.shape)?.file ?? "effect";
+function kindOf(parent: Item, data: SpellData) {
+  // art vs drawn effect; a different clip of the same art is swapped in place
+  return clipFor(parent, data, dpi) ? `art:${data.art}` : "effect";
 }
 
 function buildFor(parent: Item, data: SpellData): Item {
@@ -58,7 +58,7 @@ async function reconcile(items: Item[]) {
     seen.add(parent.id);
     const sig = signature(parent, data);
     const existing = tracked.get(parent.id);
-    const kind = kindOf(data);
+    const kind = kindOf(parent, data);
     if (existing && existing.kind !== kind) {
       // switched between drawn effect and art (or to other art): replace the item
       replaced.push(existing.effectId);
