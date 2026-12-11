@@ -11,6 +11,16 @@ import {
 import { EFFECT_KEY, SHAPE_CODES, type ShapeKind, type SpellData, SPELL_KEY } from "./constants";
 import { getPreset, paletteFromColor, rgbToHex } from "./presets";
 import { SHADERS } from "./shaders";
+import { artClip, getArt } from "./art";
+
+/** Outline colour for spells shown with animated art */
+const ART_COLORS: Record<string, string> = {
+  fireball: "#ff7a1a", "fire-breath": "#ff7a1a", "wall-of-fire": "#ffb020", lava: "#ff6a00",
+  lightning: "#6f8cff", storm: "#8fa6c8", sleet: "#bfe6ff", "wind-wall": "#dfefff", gust: "#dfefff",
+  fog: "#dfe7ee", "stinking-cloud": "#7ad83a", darkness: "#5a3a7a", web: "#e8e8e8", entangle: "#5fae3a",
+  grease: "#8a6a3a", tentacles: "#9a3ad8", daggers: "#7ab0ff", moonbeam: "#9ff0ff", guardians: "#ffd77a",
+  bless: "#ffe9a0",
+};
 
 export interface Geometry {
   kind: ShapeKind;
@@ -88,6 +98,8 @@ const OUTLINE_STYLE = {
 };
 
 function spellColor(data: SpellData) {
+  const art = getArt(data.art);
+  if (art && artClip(data.art, data.shape)) return ART_COLORS[art.id] ?? "#ffffff";
   if (data.customColor) return data.customColor;
   return rgbToHex(getPreset(data.preset).colors[1]);
 }
@@ -95,7 +107,8 @@ function spellColor(data: SpellData) {
 /** The visible, selectable shape that carries the spell (shared with everyone) */
 export function buildSpellShape(geo: Geometry, data: SpellData): Item {
   const color = spellColor(data);
-  const name = `${getPreset(data.preset).label} ${geo.kind}`;
+  const art = artClip(data.art, geo.kind) ? getArt(data.art) : undefined;
+  const name = `${art ? art.label : getPreset(data.preset).label} ${geo.kind}`;
   const metadata = { [SPELL_KEY]: data };
 
   if (geo.kind === "circle" || geo.kind === "square" || geo.kind === "aura") {

@@ -1,5 +1,6 @@
 import OBR, { type Theme } from "@owlbear-rodeo/sdk";
 import {
+  asset,
   DEFAULT_SETTINGS,
   readToolSettings,
   type SpellData,
@@ -8,6 +9,7 @@ import {
   type ToolSettings,
 } from "./constants";
 import { getPreset, PRESETS, rgbToHex } from "./presets";
+import { ART, artShapes } from "./art";
 
 /**
  * Popover UI. Two modes:
@@ -40,6 +42,14 @@ style.textContent = `
   input[type=checkbox] { accent-color: var(--accent); }
   .hint { color: var(--muted); font-size: 11px; margin-top: 12px; line-height: 1.4; }
   .hidden { display: none !important; }
+  .art { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .art button { border: 2px solid transparent; border-radius: 10px; padding: 2px 0 3px; cursor: pointer; background: rgba(0,0,0,0.25); color: var(--text); font: inherit; font-size: 10.5px; line-height: 1.15; }
+  .art button img { display: block; width: 44px; height: 44px; margin: 2px auto 1px; object-fit: contain; }
+  .art button small { display: block; color: var(--muted); font-size: 10px; letter-spacing: 1px; }
+  .art button.active { border-color: var(--accent); }
+  .art button.off { display: flex; align-items: center; justify-content: center; min-height: 68px; color: var(--muted); }
+  .credit { color: var(--muted); font-size: 10.5px; margin-top: 6px; line-height: 1.35; }
+  .credit a { color: var(--muted); }
 `;
 document.head.appendChild(style);
 
@@ -57,6 +67,10 @@ app.innerHTML = `
   <h1>${editing ? "Edit spell effect" : "Spell effect"}</h1>
   <div class="label">Effect</div>
   <div class="presets" id="presets"></div>
+
+  <div class="label"><span>Animated art</span><span>shapes</span></div>
+  <div class="art" id="art"></div>
+  <div class="credit">Art plays on the shapes shown under it (○ circle, □ square, ◁ cone, ━ line; auras use ○); other shapes use the drawn effect above. Colour, speed and opacity change drawn effects only. Animations by <a href="https://www.patreon.com/JB2A" target="_blank" rel="noopener">JB2A</a>, free content, CC BY-NC-SA 4.0.</div>
 
   <div class="label">Colour</div>
   <div class="row">
@@ -107,15 +121,46 @@ for (const preset of PRESETS) {
   btn.innerHTML = `<i class="sw" style="background: radial-gradient(circle at 40% 40%, ${c}, ${b} 45%, ${a})"></i><span>${preset.label}</span>`;
   btn.onclick = () => {
     state.preset = preset.id;
+    state.art = null; // picking a drawn effect turns art off
     render();
     save(true);
   };
   presetsEl.appendChild(btn);
 }
 
+const artEl = $("art");
+{
+  const off = document.createElement("button");
+  off.className = "off";
+  off.dataset.id = "";
+  off.textContent = "Off";
+  off.title = "No art: drawn effect only";
+  off.onclick = () => {
+    state.art = null;
+    render();
+    save(true);
+  };
+  artEl.appendChild(off);
+}
+for (const art of ART) {
+  const btn = document.createElement("button");
+  btn.dataset.id = art.id;
+  btn.title = art.label;
+  btn.innerHTML = `<img alt="" loading="lazy" src="${asset(`art/thumbs/${(art.round ?? art.cone ?? art.line)!.file}.webp`)}"><span>${art.label}</span><small>${artShapes(art)}</small>`;
+  btn.onclick = () => {
+    state.art = state.art === art.id ? null : art.id;
+    render();
+    save(true);
+  };
+  artEl.appendChild(btn);
+}
+
 function render() {
   for (const el of presetsEl.querySelectorAll<HTMLElement>(".preset")) {
-    el.classList.toggle("active", el.dataset.id === state.preset);
+    el.classList.toggle("active", el.dataset.id === state.preset && !state.art);
+  }
+  for (const el of artEl.querySelectorAll<HTMLElement>("button")) {
+    el.classList.toggle("active", (el.dataset.id || null) === (state.art ?? null));
   }
   useCustom.checked = state.customColor !== null;
   color.value = state.customColor ?? rgbToHex(getPreset(state.preset).colors[1]);
@@ -149,6 +194,7 @@ async function write() {
           customColor: state.customColor,
           speed: state.speed,
           opacity: state.opacity,
+          art: state.art ?? null,
         };
       }
     });

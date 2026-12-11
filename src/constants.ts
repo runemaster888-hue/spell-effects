@@ -31,6 +31,8 @@ export interface SpellData {
   customColor: string | null;
   speed: number;
   opacity: number;
+  /** Animated art id (src/art.ts) shown instead of the drawn effect, where it has this shape */
+  art?: string | null;
 }
 
 /** The tool's settings for the next spell you draw */
@@ -45,6 +47,8 @@ export interface ToolSettings {
   snap: boolean;
   /** Aura reach beyond the token's edge in grid cells (used when you click a token) */
   auraRadius: number;
+  /** Animated art id, or null for the drawn effect */
+  art: string | null;
 }
 
 export const DEFAULT_SETTINGS: ToolSettings = {
@@ -55,6 +59,7 @@ export const DEFAULT_SETTINGS: ToolSettings = {
   lineWidth: 1,
   snap: true,
   auraRadius: 2,
+  art: null,
 };
 
 /** Absolute URL for a file in /public (works on GitHub Pages sub-paths) */

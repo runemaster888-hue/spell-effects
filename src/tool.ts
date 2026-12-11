@@ -2,6 +2,7 @@ import OBR, {
   buildLabel,
   isCurve,
   isEffect,
+  isImage,
   isLabel,
   isShape,
   type GridScale,
@@ -31,6 +32,7 @@ import {
   computeGeometry,
   type Geometry,
 } from "./geometry";
+import { applySpellToArt, buildSpellArt } from "./artItem";
 
 const MODES: { kind: ShapeKind; label: string }[] = [
   { kind: "circle", label: "Circle (sphere / radius)" },
@@ -88,6 +90,7 @@ function spellDataFrom(settings: ToolSettings, kind: ShapeKind): SpellData {
     customColor: settings.customColor,
     speed: settings.speed,
     opacity: settings.opacity,
+    art: settings.art ?? null,
   };
 }
 
@@ -188,7 +191,7 @@ async function startSession(kind: ShapeKind, ctx: ToolContext, event: ToolEvent)
   // The preview isn't attached to the token; only the finished aura is
   const geo = { ...geometryFor(s), attachTo: undefined };
   const parent = buildSpellShape(geo, data);
-  const effect = buildSpellEffect(parent, data, dpi, false);
+  const effect = buildSpellArt(parent, data, dpi, false) ?? buildSpellEffect(parent, data, dpi, false);
   const label = buildLabel()
     .plainText(labelText(s, geo))
     .position(event.pointerPosition)
@@ -223,6 +226,8 @@ async function applyPreview(s: Session) {
           copyShape(item, fresh);
         } else if (item.id === s.effectId && isEffect(item)) {
           applySpellToEffect(item, shaped, s.data, s.dpi);
+        } else if (item.id === s.effectId && isImage(item)) {
+          applySpellToArt(item, shaped, s.data, s.dpi);
         } else if (isLabel(item)) {
           item.position = { x: s.pointer.x, y: s.pointer.y - 24 };
           item.text.plainText = text;
@@ -284,7 +289,7 @@ function openSettings(elementId: string, query = "") {
     id: POPOVER_ID,
     url: asset(`settings.html${query}`),
     width: 300,
-    height: query ? 400 : 540,
+    height: query ? 620 : 760,
     anchorElementId: elementId,
     anchorOrigin: { horizontal: "CENTER", vertical: "BOTTOM" },
     transformOrigin: { horizontal: "CENTER", vertical: "TOP" },

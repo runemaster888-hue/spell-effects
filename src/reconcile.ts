@@ -1,6 +1,8 @@
-import OBR, { isEffect, type Item } from "@owlbear-rodeo/sdk";
+import OBR, { isEffect, isImage, type Item } from "@owlbear-rodeo/sdk";
 import { EFFECT_KEY, type SpellData, SPELL_KEY } from "./constants";
 import { applySpellToEffect, areaOf, buildSpellEffect } from "./geometry";
+import { artClip } from "./art";
+import { applySpellToArt, buildSpellArt } from "./artItem";
 
 /**
  * Every player runs this. It watches the shared scene for spell shapes and keeps
@@ -12,6 +14,17 @@ import { applySpellToEffect, areaOf, buildSpellEffect } from "./geometry";
 interface Tracked {
   effectId: string;
   signature: string;
+  /** "effect" (drawn shader) or the art clip's file name; a change rebuilds the item */
+  kind: string;
+}
+
+/** Animated art when the spell's art has a clip for its shape, else the drawn effect */
+function kindOf(data: SpellData) {
+  return artClip(data.art, data.shape)?.file ?? "effect";
+}
+
+function buildFor(parent: Item, data: SpellData): Item {
+  return buildSpellArt(parent, data, dpi) ?? buildSpellEffect(parent, data, dpi);
 }
 
 const tracked = new Map<string, Tracked>();
@@ -37,6 +50,7 @@ async function reconcile(items: Item[]) {
   const additions: Item[] = [];
   const updates = new Map<string, { parent: Item; data: SpellData }>();
   const seen = new Set<string>();
+  const replaced: string[] = [];
 
   for (const parent of items) {
     const data = parent.metadata[SPELL_KEY] as SpellData | undefined;
@@ -44,17 +58,22 @@ async function reconcile(items: Item[]) {
     seen.add(parent.id);
     const sig = signature(parent, data);
     const existing = tracked.get(parent.id);
-    if (!existing) {
-      const effect = buildSpellEffect(parent, data, dpi);
+    const kind = kindOf(data);
+    if (existing && existing.kind !== kind) {
+      // switched between drawn effect and art (or to other art): replace the item
+      replaced.push(existing.effectId);
+    }
+    if (!existing || existing.kind !== kind) {
+      const effect = buildFor(parent, data);
       additions.push(effect);
-      tracked.set(parent.id, { effectId: effect.id, signature: sig });
+      tracked.set(parent.id, { effectId: effect.id, signature: sig, kind });
     } else if (existing.signature !== sig) {
       existing.signature = sig;
       updates.set(existing.effectId, { parent, data });
     }
   }
 
-  const removed: string[] = [];
+  const removed: string[] = [...replaced];
   for (const [parentId, t] of tracked) {
     if (!seen.has(parentId)) {
       removed.push(t.effectId);
@@ -74,7 +93,9 @@ async function reconcile(items: Item[]) {
     await OBR.scene.local.updateItems([...updates.keys()], (effects) => {
       for (const effect of effects) {
         const u = updates.get(effect.id);
-        if (u && isEffect(effect)) applySpellToEffect(effect, u.parent, u.data, dpi);
+        if (!u) continue;
+        if (isEffect(effect)) applySpellToEffect(effect, u.parent, u.data, dpi);
+        else if (isImage(effect)) applySpellToArt(effect, u.parent, u.data, dpi);
       }
     });
   }
