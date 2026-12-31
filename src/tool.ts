@@ -33,6 +33,7 @@ import {
   type Geometry,
 } from "./geometry";
 import { applySpellToArt, buildSpellArt } from "./artItem";
+import { registerCast } from "./cast";
 
 const MODES: { kind: ShapeKind; label: string }[] = [
   { kind: "circle", label: "Circle (sphere / radius)" },
@@ -91,6 +92,7 @@ function spellDataFrom(settings: ToolSettings, kind: ShapeKind): SpellData {
     speed: settings.speed,
     opacity: settings.opacity,
     art: settings.art ?? null,
+    rounds: settings.rounds ?? null,
   };
 }
 
@@ -137,7 +139,7 @@ function labelText(s: Session, geo: Geometry) {
 }
 
 /** Copies position / size / points from a freshly built shape onto a draft */
-function copyShape(draft: Item, fresh: Item) {
+export function copyShape(draft: Item, fresh: Item) {
   draft.position = fresh.position;
   draft.rotation = fresh.rotation;
   if (isShape(draft) && isShape(fresh)) {
@@ -350,6 +352,8 @@ export async function registerTool() {
       },
     });
   }
+
+  await registerCast();
 
   await OBR.tool.createAction({
     id: SETTINGS_ACTION_ID,

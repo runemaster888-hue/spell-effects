@@ -41,6 +41,7 @@ style.textContent = `
   label.check { display: flex; align-items: center; gap: 8px; cursor: pointer; }
   input[type=checkbox] { accent-color: var(--accent); }
   .hint { color: var(--muted); font-size: 11px; margin-top: 12px; line-height: 1.4; }
+  .note { color: var(--muted); font-size: 11px; line-height: 1.35; }
   .hidden { display: none !important; }
   .art { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .art button { border: 2px solid transparent; border-radius: 10px; padding: 2px 0 3px; cursor: pointer; background: rgba(0,0,0,0.25); color: var(--text); font: inherit; font-size: 10.5px; line-height: 1.15; overflow-wrap: anywhere; min-width: 0; }
@@ -88,6 +89,9 @@ app.innerHTML = `
   <div class="label"><span>Opacity</span><span id="opacityVal"></span></div>
   <input type="range" id="opacity" min="0.2" max="1" step="0.05" />
 
+  <div class="label">Lasts (rounds)</div>
+  <div class="row"><input type="number" id="rounds" min="1" max="600" step="1" placeholder="–" /><span class="note">Blank stays until you delete it. Battle Cards counts the rounds and clears it.</span></div>
+
   <div id="toolOnly">
     <div class="label">Line width (grid squares)</div>
     <input type="number" id="lineWidth" min="0.5" max="10" step="0.5" />
@@ -112,6 +116,7 @@ const speed = $<HTMLInputElement>("speed");
 const opacity = $<HTMLInputElement>("opacity");
 const lineWidth = $<HTMLInputElement>("lineWidth");
 const snap = $<HTMLInputElement>("snap");
+const rounds = $<HTMLInputElement>("rounds");
 const auraRadius = $<HTMLInputElement>("auraRadius");
 if (editing) $("toolOnly").classList.add("hidden");
 
@@ -198,6 +203,7 @@ function render() {
   lineWidth.value = String(state.lineWidth);
   snap.checked = state.snap;
   auraRadius.value = String(state.auraRadius);
+  if (document.activeElement !== rounds) rounds.value = state.rounds ? String(state.rounds) : "";
 }
 
 let timer: number | undefined;
@@ -220,6 +226,7 @@ async function write() {
           speed: state.speed,
           opacity: state.opacity,
           art: state.art ?? null,
+          rounds: state.rounds ?? null,
         };
       }
     });
@@ -255,6 +262,11 @@ lineWidth.onchange = () => {
 auraRadius.onchange = () => {
   state.auraRadius = Math.max(0.5, Number(auraRadius.value) || 2);
   render();
+  save(true);
+};
+rounds.onchange = () => {
+  const n = Math.round(Number(rounds.value));
+  state.rounds = n > 0 ? Math.min(600, n) : null;
   save(true);
 };
 snap.onchange = () => {

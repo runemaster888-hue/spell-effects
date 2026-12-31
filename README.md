@@ -31,6 +31,17 @@ can select, move, rotate, hide and delete them like any other shape.
    - Sizes snap to whole grid squares. Hold **Alt** while dragging to turn snapping off.
 5. To change a spell later, right-click it and choose **Edit Spell Effect**.
 
+## Areas that end by themselves
+
+**Lasts (rounds)** in Spell Settings, or on a spell you're editing, gives it a time limit. The
+Battle Cards extension counts the rounds and clears it; without Battle Cards it stays.
+
+## Casting from Battle Cards
+
+**Place** on a Battle Cards card hands the spell to this extension: the right shape and size
+follows the pointer (cones and lines start at the caster's edge), one click puts it down, Escape
+calls it off, and Battle Cards ticks whoever is inside. `src/cast.ts` has the messages.
+
 ## Animated art
 
 In **Spell Settings → Animated art**, search (e.g. "wolves", "fire line", "cone") or scroll
@@ -69,6 +80,7 @@ Before publishing, change `ID` in `src/constants.ts` to something unique to you.
 ## How it works
 
 - `src/tool.ts`: the toolbar tool, shape modes, drag preview, settings button and right-click menu.
+- `src/cast.ts`: placing a spell another extension asks for.
 - `src/geometry.ts`: turns a drag into a shape (circles and squares are Shape items;
   cones and lines are Curve polygons rotated to face the pointer).
 - `src/reconcile.ts`: runs for every player. It watches for spell shapes and attaches

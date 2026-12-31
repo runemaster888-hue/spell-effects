@@ -13,6 +13,12 @@ export const SPELL_KEY = `${ID}/spell`;
 /** Metadata key on the local effect items this extension creates */
 export const EFFECT_KEY = `${ID}/effect`;
 
+/** Messages between extensions on this computer (Battle Cards asks, cast.ts answers) */
+export const HELLO_CHANNEL = `${ID}/hello`; // "are you there?"
+export const HERE_CHANNEL = `${ID}/here`;
+export const CAST_CHANNEL = `${ID}/cast`; // a CastRequest, or { req, cancel: true }
+export const PLACED_CHANNEL = `${ID}/placed`; // { req, item } or { req, cancelled: true }
+
 export type ShapeKind = "circle" | "square" | "cone" | "line" | "aura";
 
 export const SHAPE_CODES: Record<ShapeKind, number> = {
@@ -33,6 +39,8 @@ export interface SpellData {
   opacity: number;
   /** Animated art id (src/art.ts) shown instead of the drawn effect, where it has this shape */
   art?: string | null;
+  /** How many rounds it lasts; Battle Cards counts them down. Null = until someone deletes it */
+  rounds?: number | null;
 }
 
 /** The tool's settings for the next spell you draw */
@@ -49,6 +57,8 @@ export interface ToolSettings {
   auraRadius: number;
   /** Animated art id, or null for the drawn effect */
   art: string | null;
+  /** Rounds the next spell lasts, or null for no limit */
+  rounds: number | null;
 }
 
 export const DEFAULT_SETTINGS: ToolSettings = {
@@ -60,6 +70,7 @@ export const DEFAULT_SETTINGS: ToolSettings = {
   snap: true,
   auraRadius: 2,
   art: null,
+  rounds: null,
 };
 
 /** Absolute URL for a file in /public (works on GitHub Pages sub-paths) */
